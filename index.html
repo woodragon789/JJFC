@@ -2086,7 +2086,7 @@
       <div class="btn-stack">
         <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:8px;">
           <button class="primary-btn" id="btn-kickoff">⚽ 开始比赛 (Kick Off)</button>
-          <button class="primary-btn" id="btn-open-online" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 8px 22px rgba(14,165,233,0.35);">🌐 线上联机 (P2P)</button>
+          <button class="primary-btn" id="btn-open-online" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 8px 22px rgba(14,165,233,0.35);">🌐 线上联机 (服务端)</button>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
           <button class="secondary-btn" id="btn-open-tutorial">📖 新手教程 · 操作指南</button>
@@ -2109,22 +2109,30 @@
     </div>
   </div>
 
-  <!-- Online P2P Multiplayer Overlay (WebRTC PeerJS + Manual SDP Fallback) -->
+  <!-- Online Multiplayer Overlay (Option B: WebSocket Server + Manual WebRTC Fallback) -->
   <div class="overlay hidden" id="online-overlay">
-    <div class="modal-card" style="max-width: 500px;">
-      <div class="brand-pill">🌐 WebRTC P2P 1v1 线上联机</div>
-      <h2 class="modal-title" style="font-size:24px;">好友联机对战</h2>
-      <p class="modal-subtitle" style="margin-bottom:8px;">房主控制 <b>25届2班</b>（权威物理），客机控制 <b>红魔联</b>。支持房间号一键直连，或免服务器手动交换连接码。</p>
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="brand-pill">🌐 WebSocket 服务端 1v1 联机 (方案B)</div>
+      <h2 class="modal-title" style="font-size:24px;">好友跨网联机对战</h2>
+      <p class="modal-subtitle" style="margin-bottom:8px;">房主控制 <b>25届2班</b>（权威物理），客机控制 <b>红魔联</b>。通过独立中转服务端稳定穿透，跨省/4G/5G/校园网均可直连。</p>
 
-      <div class="net-status" id="net-status">请选择创建房间或加入好友房间</div>
+      <div class="net-status" id="net-status">请确认服务器地址后创建房间，或输入好友房间号加入</div>
 
       <div class="online-tabs" id="online-tabs">
-        <button class="online-tab active" data-tab="peer">⚡ 房间号一键直连</button>
-        <button class="online-tab" data-tab="manual">🔑 免服务器手动码</button>
+        <button class="online-tab active" data-tab="peer">⚡ 服务端房间联机 (方案B)</button>
+        <button class="online-tab" data-tab="manual">🔑 免服务器手动码 (备用)</button>
       </div>
 
-      <!-- Mode 1: PeerJS Room Code -->
+      <!-- Mode 1: Dedicated WebSocket Server (Option B) -->
       <div class="online-pane active" id="pane-peer">
+        <div class="net-box">
+          <div class="net-box-title">🖥️ 联机服务器地址（运行 fc_3d_server.js 后填入）</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input class="net-input" id="ws-server-url" value="wss://game-0i0m.onrender.com" placeholder="wss://game-0i0m.onrender.com" style="margin:0;flex:1;min-width:0;width:auto;font-size:12px;" />
+            <button class="secondary-btn" id="btn-ws-test" style="width:auto;flex-shrink:0;padding:8px 14px;font-size:12px;white-space:nowrap;">测速</button>
+          </div>
+          <div style="font-size:11px;color:#94a3b8;margin-top:4px;line-height:1.45;">已默认内置你的云端联机服 wss://game-0i0m.onrender.com（首次唤醒可能需 15~25 秒，也可随时改为其他服务器地址）。</div>
+        </div>
         <div class="net-box">
           <div class="net-box-title">🏠 我是房主（操控 25届2班）</div>
           <button class="primary-btn" id="btn-net-host" style="width:100%;padding:10px;">创建联机房间并生成房间号</button>
@@ -8578,18 +8586,41 @@
         role: 'none',        // 'none' | 'host' | 'guest'
         connected: false,
         roomCode: '',
-        peer: null,
-        conn: null,          // PeerJS DataConnection
-        pc: null,            // Native RTCPeerConnection (manual mode)
-        dc: null,            // Native RTCDataChannel (manual mode)
+        ws: null,            // Option B: Dedicated WebSocket Server
+        pc: null,            // Fallback: Native RTCPeerConnection (manual mode)
+        dc: null,            // Fallback: Native RTCDataChannel (manual mode)
         pingMs: 0,
         lastSnapSent: 0,
         lastInputSent: 0,
         lastPingSent: 0,
-        peerScriptLoaded: false,
         remoteInput: { mx: 0, mz: 0, sprint: false, pressing: false },
+        localInput: { mx: 0, mz: 0, sp: false, pr: false },
         remoteSnap: null
       };
+
+      const DEFAULT_WS_SERVER = 'wss://game-0i0m.onrender.com';
+
+      function getDefaultWsUrl() {
+        try {
+          const saved = localStorage.getItem('fc3d_ws_url');
+          if (saved && saved.trim() && saved.trim() !== 'ws://localhost:8765') {
+            const norm = normalizeWsUrl(saved.trim());
+            if (/^wss?:\/\/[a-zA-Z0-9.-]+(:\d+)?(\/.*)?$/.test(norm)) return norm;
+          }
+        } catch (_) {}
+        return DEFAULT_WS_SERVER;
+      }
+
+      function normalizeWsUrl(raw) {
+        let u = (raw || '').trim().replace(/\/+$/, '');
+        if (!u) return '';
+        if (u.startsWith('https://')) u = 'wss://' + u.slice(8);
+        else if (u.startsWith('http://')) u = 'ws://' + u.slice(7);
+        else if (!u.startsWith('ws://') && !u.startsWith('wss://')) {
+          u = (u.startsWith('localhost') || u.startsWith('127.') || u.startsWith('192.168.') || u.startsWith('10.')) ? ('ws://' + u) : ('wss://' + u);
+        }
+        return u;
+      }
 
       function setNetStatus(msg, cls = '') {
         const el = document.getElementById('net-status');
@@ -8605,7 +8636,8 @@
         if (netState.connected && netState.role !== 'none') {
           pill.classList.add('active');
           const roleLbl = netState.role === 'host' ? '房主(蓝)' : '客机(红)';
-          txt.textContent = `🌐 ${roleLbl} · ${netState.pingMs > 0 ? netState.pingMs + 'ms' : '直连中'}`;
+          const modeTag = netState.ws ? 'WS' : 'P2P';
+          txt.textContent = `🌐 ${roleLbl} · ${modeTag} · ${netState.pingMs > 0 ? netState.pingMs + 'ms' : '已连通'}`;
         } else {
           pill.classList.remove('active');
         }
@@ -8614,24 +8646,33 @@
       function netSend(payload) {
         if (!netState.connected) return;
         try {
-          if (netState.conn && netState.conn.open) {
-            netState.conn.send(payload);
+          if (netState.ws && netState.ws.readyState === WebSocket.OPEN) {
+            netState.ws.send(JSON.stringify(payload));
           } else if (netState.dc && netState.dc.readyState === 'open') {
             netState.dc.send(JSON.stringify(payload));
           }
         } catch (_) {}
       }
 
-      function closeNetConnection(silent = false) {
-        try { if (netState.conn) netState.conn.close(); } catch (_) {}
-        try { if (netState.peer) netState.peer.destroy(); } catch (_) {}
+      function closeNetConnection(silent = false, customToast = '') {
+        const wsRef = netState.ws;
+        netState.ws = null;
+        try {
+          if (wsRef) {
+            wsRef.onclose = null;
+            wsRef.onerror = null;
+            wsRef.onmessage = null;
+            if (wsRef.readyState === WebSocket.OPEN) {
+              try { wsRef.send(JSON.stringify({ type: 'leave_room' })); } catch (_) {}
+            }
+            wsRef.close();
+          }
+        } catch (_) {}
         try { if (netState.dc) netState.dc.close(); } catch (_) {}
         try { if (netState.pc) netState.pc.close(); } catch (_) {}
         const wasConnected = netState.connected;
         netState.role = 'none';
         netState.connected = false;
-        netState.conn = null;
-        netState.peer = null;
         netState.dc = null;
         netState.pc = null;
         netState.remoteSnap = null;
@@ -8639,22 +8680,8 @@
         redActiveArrow.visible = false;
         updateNetPill();
         if (wasConnected && !silent) {
-          showToast('🔌 联机已断开，已切回单机模式', 2200);
+          showToast(customToast || '🔌 联机已断开，已切回单机模式', 2400);
         }
-      }
-
-      function loadPeerJSScript() {
-        if (window.Peer) return Promise.resolve(true);
-        if (netState.peerScriptLoaded) return Promise.resolve(!!window.Peer);
-        return new Promise((resolve) => {
-          const s = document.createElement('script');
-          s.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
-          s.async = true;
-          const timer = setTimeout(() => resolve(false), 6000);
-          s.onload = () => { clearTimeout(timer); netState.peerScriptLoaded = true; resolve(!!window.Peer); };
-          s.onerror = () => { clearTimeout(timer); resolve(false); };
-          document.head.appendChild(s);
-        });
       }
 
       function onNetChannelReady(role) {
@@ -8878,23 +8905,24 @@
           netState.lastPingSent = timeNow;
           netSend({ type: 'ping', ts: timeNow });
         }
-        if (timeNow - netState.lastSnapSent < 38) return; // ~26Hz
+        if (timeNow - netState.lastSnapSent < 33) return; // ~30Hz compact frames
         netState.lastSnapSent = timeNow;
-        const r = n => Math.round(n * 100) / 100;
-        const pArr = players.map(p => [
-          r(p.posVec.x), r(p.posVec.z), r(p.facing), r(p.vel.x), r(p.vel.z),
-          Math.round(p.stamina), p.sentOff ? 1 : 0, p.diveTimer > 0 ? 1 : 0, p.slideTimer > 0 ? 1 : 0, p.jumpTimer > 0 ? 1 : 0
-        ]);
+        const r2 = n => Math.round(n * 100) / 100;
+        const r1 = n => Math.round(n * 10) / 10;
+        const pArr = players.map(p => {
+          const flags = (p.sentOff ? 1 : 0) | (p.diveTimer > 0 ? 2 : 0) | (p.slideTimer > 0 ? 4 : 0) | (p.jumpTimer > 0 ? 8 : 0);
+          return [r2(p.posVec.x), r2(p.posVec.z), r1(p.facing), r1(p.vel.x), r1(p.vel.z), Math.round(p.stamina), flags];
+        });
         netSend({
           type: 'snap',
-          t: r(state.elapsedSec),
+          t: r1(state.elapsedSec),
           m: state.mode,
           sb: state.scoreBlue,
           sr: state.scoreRed,
-          b: [r(ball.pos.x), r(ball.pos.y), r(ball.pos.z), r(ball.vel.x), r(ball.vel.y), r(ball.vel.z)],
+          b: [r2(ball.pos.x), r2(ball.pos.y), r2(ball.pos.z), r1(ball.vel.x), r1(ball.vel.y), r1(ball.vel.z)],
           cp: players.indexOf(controlledPlayer),
           rcp: players.indexOf(redControlledPlayer),
-          ref: [r(referee.posVec.x), r(referee.posVec.z), r(referee.facing)],
+          ref: [r1(referee.posVec.x), r1(referee.posVec.z), r1(referee.facing)],
           p: pArr
         });
       }
@@ -8905,8 +8933,6 @@
           netState.lastPingSent = timeNow;
           netSend({ type: 'ping', ts: timeNow });
         }
-        if (timeNow - netState.lastInputSent < 32) return; // ~30Hz
-        netState.lastInputSent = timeNow;
         let mx = 0, mz = 0;
         if (keys['KeyW'] || keys['ArrowUp']) mz -= 1;
         if (keys['KeyS'] || keys['ArrowDown']) mz += 1;
@@ -8916,17 +8942,33 @@
         else if (Math.hypot(input.joyX, input.joyZ) > 0.12) { mx = input.joyX; mz = input.joyZ; }
         const sp = !!(keys['ShiftLeft'] || keys['ShiftRight'] || input.touchSprint || input.joyAutoSprint || input.gpSprint);
         const pr = !!(input.pressing || keys['KeyJ'] || keys['KeyZ']);
+        netState.localInput.mx = mx;
+        netState.localInput.mz = mz;
+        netState.localInput.sp = sp;
+        netState.localInput.pr = pr;
+        if (timeNow - netState.lastInputSent < 30) return; // ~33Hz
+        netState.lastInputSent = timeNow;
         netSend({ type: 'input', mx: Math.round(mx * 100) / 100, mz: Math.round(mz * 100) / 100, sp, pr });
       }
 
       function updateGuestInterpolation(dt) {
         const snap = netState.remoteSnap;
         if (!snap) return;
-        const lerpAlpha = Math.min(1, dt * 18);
+        const halfRtt = Math.min(0.18, (netState.pingMs || 80) * 0.0005);
+        const baseAlpha = Math.min(1, dt * (netState.pingMs > 160 ? 13 : 18));
         if (snap.b) {
-          ball.pos.x += (snap.b[0] - ball.pos.x) * lerpAlpha;
-          ball.pos.y += (snap.b[1] - ball.pos.y) * lerpAlpha;
-          ball.pos.z += (snap.b[2] - ball.pos.z) * lerpAlpha;
+          const lead = Math.min(0.055, halfRtt * 0.42);
+          const tx = snap.b[0] + snap.b[3] * lead;
+          const ty = Math.max(BALL_R, snap.b[1] + snap.b[4] * lead * 0.5);
+          const tz = snap.b[2] + snap.b[5] * lead;
+          if (Math.hypot(tx - ball.pos.x, tz - ball.pos.z) > 12) {
+            ball.pos.set(tx, ty, tz);
+          } else {
+            const bAlpha = Math.min(1, dt * 20);
+            ball.pos.x += (tx - ball.pos.x) * bAlpha;
+            ball.pos.y += (ty - ball.pos.y) * bAlpha;
+            ball.pos.z += (tz - ball.pos.z) * bAlpha;
+          }
           ball.vel.set(snap.b[3], snap.b[4], snap.b[5]);
           ball.mesh.position.copy(ball.pos);
           ball.shadow.position.set(ball.pos.x, 0.03, ball.pos.z);
@@ -8939,25 +8981,52 @@
           }
         }
         if (snap.p) {
+          const li = netState.localInput;
+          const liLen = Math.hypot(li.mx, li.mz);
           for (let i = 0; i < players.length && i < snap.p.length; i++) {
             const p = players[i];
             const d = snap.p[i];
-            p.posVec.x += (d[0] - p.posVec.x) * lerpAlpha;
-            p.posVec.z += (d[1] - p.posVec.z) * lerpAlpha;
-            p.facing += angleDiff(d[2], p.facing) * lerpAlpha;
-            p.vel.set(d[3], 0, d[4]);
+            const flags = d[6] || 0;
+            const isSelf = (p === redControlledPlayer && state.mode === 'playing' && !p.sentOff);
+            if (isSelf && liLen > 0.08) {
+              // Client-side prediction for instant local responsiveness + gentle host reconciliation
+              const nx = li.mx / Math.max(1, liLen);
+              const nz = li.mz / Math.max(1, liLen);
+              const predSpd = p.baseSpeed * (li.sp && p.stamina > 8 ? 1.26 : 0.96);
+              p.posVec.x = Math.max(-HALF_L - 1.5, Math.min(HALF_L + 1.5, p.posVec.x + nx * predSpd * dt));
+              p.posVec.z = Math.max(-HALF_W - 1.5, Math.min(HALF_W + 1.5, p.posVec.z + nz * predSpd * dt));
+              const desiredFace = Math.atan2(nx, nz);
+              p.facing += angleDiff(desiredFace, p.facing) * Math.min(1, dt * 16);
+              const errDist = Math.hypot(d[0] - p.posVec.x, d[1] - p.posVec.z);
+              const reconAlpha = errDist > 3.2 ? Math.min(1, dt * 14) : (errDist > 1.5 ? Math.min(1, dt * 7.5) : Math.min(1, dt * 3.8));
+              p.posVec.x += (d[0] - p.posVec.x) * reconAlpha;
+              p.posVec.z += (d[1] - p.posVec.z) * reconAlpha;
+              p.vel.set(nx * predSpd, 0, nz * predSpd);
+            } else {
+              const pLead = Math.min(0.045, halfRtt * 0.35);
+              const tx = d[0] + d[3] * pLead;
+              const tz = d[1] + d[4] * pLead;
+              if (Math.hypot(tx - p.posVec.x, tz - p.posVec.z) > 10) {
+                p.posVec.set(tx, 0, tz);
+              } else {
+                p.posVec.x += (tx - p.posVec.x) * baseAlpha;
+                p.posVec.z += (tz - p.posVec.z) * baseAlpha;
+              }
+              p.facing += angleDiff(d[2], p.facing) * baseAlpha;
+              p.vel.set(d[3], 0, d[4]);
+            }
             p.stamina = d[5];
-            p.sentOff = !!d[6];
+            p.sentOff = !!(flags & 1);
             p.group.visible = !p.sentOff;
-            if (d[7] && p.diveTimer <= 0) { p.diveTimer = 0.35; p.diveDuration = 0.62; p.diveHeight = 0.7; p.diveSide = 1; }
-            if (d[8] && p.slideTimer <= 0) p.slideTimer = 0.35;
-            if (d[9] && p.jumpTimer <= 0) p.jumpTimer = 0.35;
+            if ((flags & 2) && p.diveTimer <= 0) { p.diveTimer = 0.35; p.diveDuration = 0.62; p.diveHeight = 0.7; p.diveSide = 1; }
+            if ((flags & 4) && p.slideTimer <= 0) p.slideTimer = 0.35;
+            if ((flags & 8) && p.jumpTimer <= 0) p.jumpTimer = 0.35;
           }
         }
         if (snap.ref && referee.group) {
-          referee.posVec.x += (snap.ref[0] - referee.posVec.x) * lerpAlpha;
-          referee.posVec.z += (snap.ref[1] - referee.posVec.z) * lerpAlpha;
-          referee.facing += angleDiff(snap.ref[2], referee.facing) * lerpAlpha;
+          referee.posVec.x += (snap.ref[0] - referee.posVec.x) * baseAlpha;
+          referee.posVec.z += (snap.ref[1] - referee.posVec.z) * baseAlpha;
+          referee.facing += angleDiff(snap.ref[2], referee.facing) * baseAlpha;
           referee.group.position.set(referee.posVec.x, 0, referee.posVec.z);
           referee.group.rotation.y = referee.facing;
         }
@@ -8987,38 +9056,130 @@
           });
         });
 
-        // PeerJS Host
-        document.getElementById('btn-net-host').addEventListener('click', async () => {
+        // Option B: Dedicated WebSocket Server Helpers
+        const wsUrlInput = document.getElementById('ws-server-url');
+        if (wsUrlInput) wsUrlInput.value = getDefaultWsUrl();
+
+        function openOptionBWebSocket(onReady) {
+          const url = normalizeWsUrl((wsUrlInput && wsUrlInput.value.trim()) ? wsUrlInput.value : DEFAULT_WS_SERVER);
+          if (wsUrlInput) wsUrlInput.value = url;
+          try { localStorage.setItem('fc3d_ws_url', url); } catch (_) {}
+
           closeNetConnection(true);
-          setNetStatus('正在连接信令服务，请稍候...');
-          const ok = await loadPeerJSScript();
-          if (!ok || !window.Peer) {
-            setNetStatus('⚠️ 无法加载 PeerJS 信令，请切换到上方「免服务器手动码」模式！', 'err');
+          setNetStatus(`正在连接联机服务端 ${url}（云端首次唤醒约需 10~20 秒）...`);
+
+          let ws;
+          try {
+            ws = new WebSocket(url);
+          } catch (e) {
+            if (e && (e.name === 'SecurityError' || /content security policy|mixed content|insecure/i.test(String(e.message || '')))) {
+              setNetStatus('⚠️ 当前预览沙盒限制了外部联机，请直接打开 https://game-0i0m.onrender.com/ 或下载后用浏览器打开游玩！', 'err');
+            } else {
+              setNetStatus(`⚠️ 连接失败 (${url})：${(e && e.message) || '地址格式无效'}`, 'err');
+            }
             return;
           }
-          const code = 'FC' + String(1000 + Math.floor(Math.random() * 9000));
-          const peerId = 'fc3d-soccer-' + code.toLowerCase();
-          netState.roomCode = code;
-          try {
-            const peer = new window.Peer(peerId);
-            netState.peer = peer;
-            peer.on('open', () => {
-              document.getElementById('net-room-code').textContent = code;
+          netState.ws = ws;
+
+          const connectTimeout = setTimeout(() => {
+            if (ws.readyState !== WebSocket.OPEN) {
+              try { ws.close(); } catch (_) {}
+              setNetStatus('⚠️ 连接服务器超时！请检查 fc_3d_server.js 是否已启动、地址是否正确', 'err');
+            }
+          }, 16000);
+
+          ws.onopen = () => {
+            clearTimeout(connectTimeout);
+            onReady(ws);
+          };
+
+          ws.onmessage = (ev) => {
+            let msg;
+            try { msg = JSON.parse(ev.data); } catch (_) { return; }
+            if (!msg || typeof msg !== 'object') return;
+            if (msg.type === 'room_created') {
+              netState.roomCode = msg.roomCode;
+              document.getElementById('net-room-code').textContent = msg.roomCode;
               document.getElementById('net-room-display').style.display = 'flex';
-              setNetStatus(`✅ 房间已创建！把房间号 ${code} 发给好友加入...`, 'ok');
-            });
-            peer.on('connection', (conn) => {
-              netState.conn = conn;
-              conn.on('open', () => onNetChannelReady('host'));
-              conn.on('data', handleNetMessage);
-              conn.on('close', () => closeNetConnection(false));
-            });
-            peer.on('error', (err) => {
-              setNetStatus(`⚠️ 信令连接失败 (${err.type || 'network'})，可改用「免服务器手动码」直连！`, 'err');
-            });
-          } catch (e) {
-            setNetStatus('⚠️ 创建房间异常，请切换到「免服务器手动码」模式', 'err');
+              setNetStatus(`✅ 房间已创建！把房间号 ${msg.roomCode} 发给好友加入...`, 'ok');
+              return;
+            }
+            if (msg.type === 'room_matched') {
+              netState.roomCode = msg.roomCode || netState.roomCode;
+              onNetChannelReady(msg.role);
+              return;
+            }
+            if (msg.type === 'peer_disconnected') {
+              closeNetConnection(false, '🔌 对方已离开联机房间，已切回单机模式');
+              return;
+            }
+            if (msg.type === 'error') {
+              setNetStatus(`⚠️ ${msg.message || '服务端返回错误'}`, 'err');
+              return;
+            }
+            handleNetMessage(msg);
+          };
+
+          ws.onerror = () => {
+            clearTimeout(connectTimeout);
+            if (!netState.connected) {
+              setNetStatus('⚠️ 无法连接到联机服务器，请确认服务端已运行或地址（HTTPS页面需用 wss://）无误', 'err');
+            }
+          };
+
+          ws.onclose = () => {
+            clearTimeout(connectTimeout);
+            if (netState.ws === ws) {
+              closeNetConnection(false);
+            }
+          };
+        }
+
+        // Test WebSocket Server Connectivity & Latency
+        document.getElementById('btn-ws-test').addEventListener('click', () => {
+          const url = normalizeWsUrl((wsUrlInput && wsUrlInput.value.trim()) ? wsUrlInput.value : DEFAULT_WS_SERVER);
+          if (wsUrlInput) wsUrlInput.value = url;
+          try { localStorage.setItem('fc3d_ws_url', url); } catch (_) {}
+          setNetStatus(`正在测速并唤醒 ${url}（首次可能需要 10~20 秒）...`);
+          let testWs;
+          try { testWs = new WebSocket(url); } catch (e) {
+            if (e && (e.name === 'SecurityError' || /content security policy|mixed content|insecure/i.test(String(e.message || '')))) {
+              setNetStatus('⚠️ 当前预览沙盒限制了外部联机，请直接打开 https://game-0i0m.onrender.com/ 或下载后用浏览器打开！', 'err');
+            } else {
+              setNetStatus(`⚠️ 连接失败 (${url})：${(e && e.message) || '地址格式无效'}`, 'err');
+            }
+            return;
           }
+          const t0 = performance.now();
+          const timer = setTimeout(() => {
+            try { testWs.close(); } catch (_) {}
+            setNetStatus('⚠️ 测速超时：服务器未响应，请确认 fc_3d_server.js 已运行', 'err');
+          }, 15000);
+          testWs.onopen = () => {
+            testWs.send(JSON.stringify({ type: 'ws_ping', ts: Date.now() }));
+          };
+          testWs.onmessage = (ev) => {
+            try {
+              const m = JSON.parse(ev.data);
+              if (m.type === 'ws_pong') {
+                clearTimeout(timer);
+                const ms = Math.max(1, Math.round(performance.now() - t0));
+                setNetStatus(`✅ 联机服务器可用！往返延迟 ${ms} ms，可以放心创建或加入房间`, 'ok');
+                testWs.close();
+              }
+            } catch (_) {}
+          };
+          testWs.onerror = () => {
+            clearTimeout(timer);
+            setNetStatus('⚠️ 无法连上该服务器（若当前是 https 网页，服务器必须使用 wss://）', 'err');
+          };
+        });
+
+        // Option B Host: Create Room
+        document.getElementById('btn-net-host').addEventListener('click', () => {
+          openOptionBWebSocket((ws) => {
+            ws.send(JSON.stringify({ type: 'create_room' }));
+          });
         });
 
         document.getElementById('btn-net-copy-code').addEventListener('click', () => {
@@ -9027,44 +9188,30 @@
           }
         });
 
-        // PeerJS Guest
-        document.getElementById('btn-net-join').addEventListener('click', async () => {
+        // Option B Guest: Join Room
+        document.getElementById('btn-net-join').addEventListener('click', () => {
           const raw = (document.getElementById('net-join-input').value || '').trim().toUpperCase();
           if (!raw) { setNetStatus('请输入好友的房间号！', 'err'); return; }
-          closeNetConnection(true);
-          setNetStatus(`正在连接房间 ${raw}...`);
-          const ok = await loadPeerJSScript();
-          if (!ok || !window.Peer) {
-            setNetStatus('⚠️ 无法加载 PeerJS 信令，请切换到上方「免服务器手动码」模式！', 'err');
-            return;
-          }
-          const targetId = 'fc3d-soccer-' + raw.toLowerCase();
-          try {
-            const peer = new window.Peer();
-            netState.peer = peer;
-            peer.on('open', () => {
-              const conn = peer.connect(targetId, { reliable: true });
-              netState.conn = conn;
-              conn.on('open', () => onNetChannelReady('guest'));
-              conn.on('data', handleNetMessage);
-              conn.on('close', () => closeNetConnection(false));
-              conn.on('error', () => setNetStatus('⚠️ 无法连上该房间，请确认房主在线或改用手动码', 'err'));
-            });
-            peer.on('error', (err) => {
-              setNetStatus(`⚠️ 加入失败 (${err.type || 'network'})，可改用「免服务器手动码」直连`, 'err');
-            });
-          } catch (_) {
-            setNetStatus('⚠️ 加入房间异常，请尝试手动连接码模式', 'err');
-          }
+          openOptionBWebSocket((ws) => {
+            setNetStatus(`正在加入房间 ${raw} ...`);
+            ws.send(JSON.stringify({ type: 'join_room', roomCode: raw }));
+          });
         });
 
-        // Zero-Server Native WebRTC Manual Offer / Answer
-        const rtcCfg = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] };
+        // Fallback: Zero-Server Native WebRTC Manual Offer / Answer (with domestic + global STUN)
+        const rtcCfg = {
+          iceServers: [
+            { urls: 'stun:stun.miwifi.com:3478' },
+            { urls: 'stun:stun.qq.com:3478' },
+            { urls: 'stun:stun.cloudflare.com:3478' },
+            { urls: 'stun:stun.l.google.com:19302' }
+          ]
+        };
         const waitIceComplete = (pc) => new Promise(res => {
           if (pc.iceGatheringState === 'complete') return res();
           const check = () => { if (pc.iceGatheringState === 'complete') { pc.removeEventListener('icegatheringstatechange', check); res(); } };
           pc.addEventListener('icegatheringstatechange', check);
-          setTimeout(res, 2200);
+          setTimeout(res, 4500);
         });
 
         document.getElementById('btn-sdp-offer').addEventListener('click', async () => {
