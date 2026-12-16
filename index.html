@@ -1535,43 +1535,260 @@
 
     .touch-btns {
       position: absolute;
-      bottom: 18px;
-      right: 16px;
-      display: grid;
-      grid-template-columns: repeat(3, 56px);
-      gap: 8px;
-      pointer-events: auto;
+      bottom: 20px;
+      right: 18px;
+      width: 192px;
+      height: 162px;
+      pointer-events: none;
       touch-action: none;
     }
 
     .t-btn {
-      width: 56px;
-      height: 56px;
+      position: absolute;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      background: rgba(15, 23, 42, 0.68);
+      border: 2.5px solid rgba(255, 255, 255, 0.42);
+      background: rgba(15, 23, 42, 0.74);
       color: #fff;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 800;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255,255,255,0.22);
+      backdrop-filter: blur(6px);
+      pointer-events: auto;
       touch-action: none;
       line-height: 1.15;
+      transition: transform 0.08s, filter 0.08s;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
-    .t-btn.shoot   { background: rgba(220, 38, 38, 0.8); border-color: #fca5a5; }
-    .t-btn.pass    { background: rgba(37, 99, 235, 0.8); border-color: #93c5fd; }
-    .t-btn.through { background: rgba(217, 119, 6, 0.8); border-color: #fcd34d; }
-    .t-btn.sprint  { background: rgba(16, 185, 129, 0.78); border-color: #6ee7b7; }
-    .t-btn.lob     { background: rgba(8, 145, 178, 0.8); border-color: #67e8f9; }
-    .t-btn.chip    { background: rgba(147, 51, 234, 0.8); border-color: #d8b4fe; }
-    .t-btn.curl    { background: rgba(219, 39, 119, 0.8); border-color: #f9a8d4; }
-    .t-btn.taunt   { background: rgba(180, 83, 9, 0.84); border-color: #fde047; }
-    .t-btn.header  { background: rgba(15, 118, 110, 0.84); border-color: #5eead4; }
+    .t-btn small {
+      font-size: 9.5px;
+      font-weight: 600;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    .t-btn.pass    { width: 78px; height: 78px; left: 8px;  bottom: 4px;  background: linear-gradient(145deg, rgba(37, 99, 235, 0.88), rgba(29, 78, 216, 0.86)); border-color: #93c5fd; }
+    .t-btn.through { width: 68px; height: 68px; left: 32px; top: 2px;     background: linear-gradient(145deg, rgba(217, 119, 6, 0.88), rgba(180, 83, 9, 0.86)); border-color: #fcd34d; }
+    .t-btn.shoot   { width: 78px; height: 78px; right: 2px; bottom: 38px; background: linear-gradient(145deg, rgba(220, 38, 38, 0.90), rgba(185, 28, 28, 0.88)); border-color: #fca5a5; }
+
+    .touch-swipe-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(226, 232, 240, 0.78);
+      background: rgba(15, 23, 42, 0.55);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      pointer-events: none;
+      letter-spacing: 0.2px;
+    }
+
+    /* Bench Substitution Panel in Pause Menu */
+    .bench-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      text-align: left;
+    }
+    .bench-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .bench-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .bench-col-title {
+      font-size: 10.5px;
+      color: #94a3b8;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .bench-list {
+      max-height: 152px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 2px;
+    }
+    .bench-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 7px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11px;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .bench-row:hover { background: rgba(51, 65, 85, 0.85); border-color: rgba(147, 197, 253, 0.45); }
+    .bench-row.selected { background: rgba(37, 99, 235, 0.38); border-color: #60a5fa; }
+    .bench-row.disabled { opacity: 0.45; cursor: not-allowed; }
+    .bench-sta {
+      width: 34px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .bench-sta > i {
+      display: block;
+      height: 100%;
+      background: #22c55e;
+    }
+
+    /* Online P2P Multiplayer UI */
+    .net-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(6, 78, 59, 0.85);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .net-pill.active { display: inline-flex; }
+    .net-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+    .online-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 10px 0 12px;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .online-tab {
+      padding: 8px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .online-tab.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+    }
+    .online-pane { display: none; text-align: left; }
+    .online-pane.active { display: block; }
+    .net-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .net-box-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #93c5fd;
+      margin-bottom: 6px;
+    }
+    .net-code-display {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(2, 6, 23, 0.78);
+      border: 1px dashed rgba(52, 211, 153, 0.55);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-top: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #34d399;
+    }
+    .net-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(2, 6, 23, 0.75);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+      margin-bottom: 8px;
+    }
+    .net-input:focus { border-color: #60a5fa; }
+    .net-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 62px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(2, 6, 23, 0.75);
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      resize: vertical;
+      margin: 6px 0;
+    }
+    .net-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .net-status.ok {
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+    .net-status.err {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(248, 113, 113, 0.4);
+    }
 
     .t-btn:active, .t-btn.pressed {
       transform: scale(0.92);
@@ -1623,6 +1840,7 @@
 
       <div class="hud-actions">
         <button class="hud-btn" id="btn-watch-ai" title="切换 AI 自动观战 / 玩家操控">🤖 <span class="btn-text" id="watch-ai-label">玩家操控</span></button>
+        <span class="net-pill" id="net-pill"><span class="net-dot"></span><span id="net-pill-text">联机中</span></span>
         <button class="hud-btn" id="btn-gamepad" title="手柄状态与按键说明">🎮 <span class="btn-text" id="gp-label">未连手柄</span></button>
         <button class="hud-btn" id="btn-camera" title="切换视角 (V)">🎥 <span class="btn-text" id="cam-label">转播视角</span></button>
         <button class="hud-btn" id="btn-touch-toggle" title="虚拟手柄">🕹️ <span class="btn-text">触控</span></button>
@@ -1720,7 +1938,8 @@
         <div class="ch-row"><span><kbd>U</kbd> (长按)</span><span>过顶长传 / 挑传</span></div>
         <div class="ch-row"><span><kbd>K</kbd> / <kbd>Space</kbd></span><span>大力射门 / 铲球</span></div>
         <div class="ch-row"><span><kbd>I</kbd> / <kbd>O</kbd></span><span>吊门 / 弧线球兜射</span></div>
-        <div class="ch-row"><span><kbd>Shift</kbd> / <kbd>Q</kbd></span><span>冲刺 / 快速换人</span></div>
+        <div class="ch-row"><span><kbd>Shift</kbd> / <kbd>R</kbd></span><span>冲刺 / 马赛回旋过人</span></div>
+        <div class="ch-row"><span><kbd>Q</kbd> / <kbd>长按J</kbd></span><span>换人 / 防守持续逼抢</span></div>
         <div class="ch-row"><span><kbd>F</kbd> / <kbd>H</kbd></span><span>飞铲(B/X) / 争顶(空球B/A)</span></div>
         <div class="ch-row"><span><kbd>T</kbd> / <kbd>E</kbd></span><span>挑衅(LT/R3) / 肘击(L3)</span></div>
         <div class="ch-row"><span><kbd>G</kbd> (长按)</span><span>呼叫门将出击</span></div>
@@ -1733,16 +1952,11 @@
     <div class="joystick-zone" id="joystick-zone">
       <div class="joystick-knob" id="joystick-knob"></div>
     </div>
-    <div class="touch-btns">
-      <button class="t-btn lob" id="t-lob">过顶<br><small>长传</small></button>
-      <button class="t-btn chip" id="t-chip">吊门<br><small>挑射</small></button>
-      <button class="t-btn curl" id="t-curl">弧线<br><small>兜射</small></button>
-      <button class="t-btn through" id="t-through">直塞<br><small>换人</small></button>
-      <button class="t-btn pass" id="t-pass">传球<br><small>抢断</small></button>
-      <button class="t-btn shoot" id="t-shoot">射门<br><small>蓄力</small></button>
-      <button class="t-btn taunt" id="t-taunt">挑衅<br><small>垃圾话</small></button>
-      <button class="t-btn header" id="t-header">争顶<br><small>头球</small></button>
-      <button class="t-btn sprint" id="t-sprint">冲刺<br><small>加速</small></button>
+    <div class="touch-btns" id="touch-btns">
+      <button class="t-btn through" id="t-through">直塞<br><small>上滑马赛</small></button>
+      <button class="t-btn pass" id="t-pass">传球<br><small>长按长传</small></button>
+      <button class="t-btn shoot" id="t-shoot">射门<br><small>长按蓄力</small></button>
+      <div class="touch-swipe-hint">🌀 摇杆外圈自动冲刺 · 上滑直塞马赛</div>
     </div>
   </div>
 
@@ -1870,7 +2084,10 @@
       </div>
 
       <div class="btn-stack">
-        <button class="primary-btn" id="btn-kickoff">⚽ 开始比赛 (Kick Off)</button>
+        <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:8px;">
+          <button class="primary-btn" id="btn-kickoff">⚽ 开始比赛 (Kick Off)</button>
+          <button class="primary-btn" id="btn-open-online" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 8px 22px rgba(14,165,233,0.35);">🌐 线上联机 (P2P)</button>
+        </div>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
           <button class="secondary-btn" id="btn-open-tutorial">📖 新手教程 · 操作指南</button>
           <button class="secondary-btn" id="btn-penalty-practice">🎯 点球演练</button>
@@ -1888,6 +2105,63 @@
         <div><b>F / H / T / E</b>：飞铲·头球·挑衅·肘击</div>
         <div><b>🎮 手柄</b>：A短传 · B射门 · X长传 · Y直塞</div>
         <div><b>🎮 组合</b>：RT冲刺 · LB+B吊门 · RB+B弧线</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Online P2P Multiplayer Overlay (WebRTC PeerJS + Manual SDP Fallback) -->
+  <div class="overlay hidden" id="online-overlay">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="brand-pill">🌐 WebRTC P2P 1v1 线上联机</div>
+      <h2 class="modal-title" style="font-size:24px;">好友联机对战</h2>
+      <p class="modal-subtitle" style="margin-bottom:8px;">房主控制 <b>25届2班</b>（权威物理），客机控制 <b>红魔联</b>。支持房间号一键直连，或免服务器手动交换连接码。</p>
+
+      <div class="net-status" id="net-status">请选择创建房间或加入好友房间</div>
+
+      <div class="online-tabs" id="online-tabs">
+        <button class="online-tab active" data-tab="peer">⚡ 房间号一键直连</button>
+        <button class="online-tab" data-tab="manual">🔑 免服务器手动码</button>
+      </div>
+
+      <!-- Mode 1: PeerJS Room Code -->
+      <div class="online-pane active" id="pane-peer">
+        <div class="net-box">
+          <div class="net-box-title">🏠 我是房主（操控 25届2班）</div>
+          <button class="primary-btn" id="btn-net-host" style="width:100%;padding:10px;">创建联机房间并生成房间号</button>
+          <div class="net-code-display" id="net-room-display" style="display:none;">
+            <span id="net-room-code">FC0000</span>
+            <button class="secondary-btn" id="btn-net-copy-code" style="padding:5px 10px;font-size:11px;letter-spacing:0;">复制房间号</button>
+          </div>
+        </div>
+        <div class="net-box">
+          <div class="net-box-title">🚀 我是客机（操控 红魔联）</div>
+          <input class="net-input" id="net-join-input" placeholder="输入房主的 6 位房间号（例如 FC8429）" maxlength="16" />
+          <button class="primary-btn" id="btn-net-join" style="width:100%;padding:10px;background:linear-gradient(135deg,#ef4444,#b91c1c);">连接房间并开踢</button>
+        </div>
+      </div>
+
+      <!-- Mode 2: Zero-Server Manual WebRTC Offer/Answer -->
+      <div class="online-pane" id="pane-manual">
+        <div class="net-box">
+          <div class="net-box-title">🏠 房主步骤（25届2班）</div>
+          <div style="display:flex;gap:6px;">
+            <button class="secondary-btn" id="btn-sdp-offer" style="flex:1;padding:7px;font-size:11.5px;">1. 生成邀请码</button>
+            <button class="secondary-btn" id="btn-sdp-copy-local" style="padding:7px 10px;font-size:11.5px;">复制我的码</button>
+          </div>
+          <textarea class="net-textarea" id="sdp-local" readonly placeholder="生成的邀请码 / 应答码会显示在这里，发给好友..."></textarea>
+        </div>
+        <div class="net-box">
+          <div class="net-box-title">🤝 粘贴好友发来的连接码</div>
+          <textarea class="net-textarea" id="sdp-remote" placeholder="客机粘贴房主邀请码点「生成应答码」；房主粘贴客机应答码点「完成连接」..."></textarea>
+          <div style="display:flex;gap:6px;">
+            <button class="secondary-btn" id="btn-sdp-answer" style="flex:1;padding:8px;font-size:11.5px;">客机：生成应答码</button>
+            <button class="primary-btn" id="btn-sdp-finish" style="flex:1;padding:8px;font-size:11.5px;">房主：完成直连</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-stack" style="margin-top:8px;">
+        <button class="secondary-btn" id="btn-close-online">返回主菜单</button>
       </div>
     </div>
   </div>
@@ -2014,22 +2288,38 @@
 
   <!-- Pause Overlay -->
   <div class="overlay hidden" id="pause-overlay">
-    <div class="modal-card" style="max-width: 410px;">
+    <div class="modal-card" style="max-width: 520px;">
       <div class="brand-pill">⏸ 比赛暂停</div>
       <h2 class="modal-title">暂停菜单</h2>
-      <p class="modal-subtitle">随时调整视角或重新开球。</p>
+      <p class="modal-subtitle">随时调整视角、进行替补换人或重新开球。</p>
       <div class="btn-stack">
         <button class="primary-btn" id="btn-resume">继续比赛</button>
         <button class="secondary-btn" id="btn-restart">重新开始本场</button>
         <button class="secondary-btn" id="btn-main-menu">返回主菜单</button>
       </div>
+      <div class="bench-box" id="bench-panel">
+        <div class="bench-head">
+          <span>🔄 25届2班 替补席换人</span>
+          <span id="bench-sub-count">剩余名额：5/5</span>
+        </div>
+        <div class="bench-cols">
+          <div>
+            <div class="bench-col-title">场上球员（点击选中换下）</div>
+            <div class="bench-list" id="bench-onfield"></div>
+          </div>
+          <div>
+            <div class="bench-col-title">替补席（点击换上）</div>
+            <div class="bench-list" id="bench-reserves"></div>
+          </div>
+        </div>
+      </div>
       <div class="controls-summary">
-        <div><b>J / L</b>：短传 / 直塞</div>
-        <div><b>U</b>：过顶长传</div>
-        <div><b>K / Space</b>：大力射门</div>
+        <div><b>J / L</b>：短传(长按逼抢) / 直塞</div>
+        <div><b>R / U</b>：马赛回旋 / 过顶长传</div>
+        <div><b>K / Space</b>：大力射门 / 飞铲</div>
         <div><b>I / O</b>：吊门 / 弧线球</div>
-        <div><b>🎮 手柄</b>：A传 · B射 · X长传 · Y直塞</div>
-        <div><b>🎮 组合</b>：LB+B吊门 · RB+B弧线 · RT冲刺</div>
+        <div><b>🎮 手柄</b>：A传/逼抢 · B射 · X长传 · Y直塞</div>
+        <div><b>🎮 组合</b>：RB马赛 · LB+B吊门 · RT冲刺</div>
       </div>
     </div>
   </div>
@@ -2078,6 +2368,21 @@
           <span class="ft-stat-val right" id="st-tackle-r">0</span>
         </div>
         <div class="ft-stat-row">
+          <span class="ft-stat-val left" id="st-saves-b">0</span>
+          <span class="ft-stat-label">门将扑救</span>
+          <span class="ft-stat-val right" id="st-saves-r">0</span>
+        </div>
+        <div class="ft-stat-row">
+          <span class="ft-stat-val left" id="st-blocks-b">0</span>
+          <span class="ft-stat-label">封堵射门</span>
+          <span class="ft-stat-val right" id="st-blocks-r">0</span>
+        </div>
+        <div class="ft-stat-row">
+          <span class="ft-stat-val left" id="st-cuts-b">0</span>
+          <span class="ft-stat-label">拦截断球</span>
+          <span class="ft-stat-val right" id="st-cuts-r">0</span>
+        </div>
+        <div class="ft-stat-row">
           <span class="ft-stat-val left" id="st-offside-b">0</span>
           <span class="ft-stat-label">越位次数</span>
           <span class="ft-stat-val right" id="st-offside-r">0</span>
@@ -2115,7 +2420,7 @@
       const GOAL_W = 11.2;
       const GOAL_H = 4.0;
       const GOAL_D = 3.4;
-      const BALL_R = 0.44;
+      const BALL_R = 0.28;
       const PLAYER_R = 0.82;
       const GRAVITY = 21.5;
 
@@ -2715,6 +3020,9 @@
           sotBlue: 0, sotRed: 0,
           passBlue: 0, passRed: 0,
           tackleBlue: 0, tackleRed: 0,
+          savesBlue: 0, savesRed: 0,
+          blocksBlue: 0, blocksRed: 0,
+          cutsBlue: 0, cutsRed: 0,
           offsideBlue: 0, offsideRed: 0,
           foulsBlue: 0, foulsRed: 0,
           yellowBlue: 0, yellowRed: 0,
@@ -2837,8 +3145,17 @@
         gpX: 0,
         gpZ: 0,
         gpSprint: false,
-        gpGkRush: false
+        gpGkRush: false,
+        pressing: false
       };
+
+      const wallState = {
+        active: false,
+        players: [],
+        jumpTimer: 0,
+        expireTimer: 0
+      };
+      const goalNetPanels = [];
 
       // ==========================================
       // GAMEPAD CONTROLLER MANAGER (FC / PES LAYOUT)
@@ -3047,23 +3364,38 @@
           g.add(backBot);
 
           const netMat = new THREE.MeshStandardMaterial({ map: netTex, transparent: true, opacity: 0.76, side: THREE.DoubleSide, roughness: 0.8 });
-          const backNet = new THREE.Mesh(new THREE.PlaneGeometry(GOAL_W, GOAL_H), netMat);
+          const registerNetPanel = (geo, mesh, panelType) => {
+            const posAttr = geo.attributes.position;
+            const base = new Float32Array(posAttr.array.length);
+            base.set(posAttr.array);
+            goalNetPanels.push({ mesh, geo, base, side, panelType, ripples: [] });
+          };
+
+          const backGeo = new THREE.PlaneGeometry(GOAL_W, GOAL_H, 16, 8);
+          const backNet = new THREE.Mesh(backGeo, netMat);
           backNet.rotation.y = Math.PI / 2;
           backNet.position.set(backX, GOAL_H / 2, 0);
           g.add(backNet);
+          registerNetPanel(backGeo, backNet, 'back');
 
-          const topNet = new THREE.Mesh(new THREE.PlaneGeometry(GOAL_D, GOAL_W), netMat);
+          const topGeo = new THREE.PlaneGeometry(GOAL_D, GOAL_W, 8, 16);
+          const topNet = new THREE.Mesh(topGeo, netMat);
           topNet.rotation.x = Math.PI / 2;
           topNet.position.set(gx + side * GOAL_D / 2, GOAL_H, 0);
           g.add(topNet);
+          registerNetPanel(topGeo, topNet, 'top');
 
-          const sideNetGeo = new THREE.PlaneGeometry(GOAL_D, GOAL_H);
-          const sn1 = new THREE.Mesh(sideNetGeo, netMat);
+          const sn1Geo = new THREE.PlaneGeometry(GOAL_D, GOAL_H, 8, 8);
+          const sn1 = new THREE.Mesh(sn1Geo, netMat);
           sn1.position.set(gx + side * GOAL_D / 2, GOAL_H / 2, -GOAL_W / 2);
           g.add(sn1);
-          const sn2 = new THREE.Mesh(sideNetGeo, netMat);
+          registerNetPanel(sn1Geo, sn1, 'sideL');
+
+          const sn2Geo = new THREE.PlaneGeometry(GOAL_D, GOAL_H, 8, 8);
+          const sn2 = new THREE.Mesh(sn2Geo, netMat);
           sn2.position.set(gx + side * GOAL_D / 2, GOAL_H / 2, GOAL_W / 2);
           g.add(sn2);
+          registerNetPanel(sn2Geo, sn2, 'sideR');
 
           scene.add(g);
         };
@@ -3258,6 +3590,59 @@
       }
       buildStadium();
 
+      function triggerNetRipple(side, worldPos, strength = 1.0) {
+        const amp = THREE.MathUtils.clamp(strength * 0.52, 0.22, 0.95);
+        for (const panel of goalNetPanels) {
+          if (panel.side !== side) continue;
+          const localImpact = panel.mesh.worldToLocal(worldPos.clone());
+          panel.ripples.push({
+            lx: localImpact.x,
+            ly: localImpact.y,
+            amp: panel.panelType === 'back' ? amp : amp * 0.68,
+            age: 0,
+            maxAge: 1.55
+          });
+          if (panel.ripples.length > 4) panel.ripples.shift();
+        }
+      }
+
+      function updateGoalNets(dt) {
+        for (const panel of goalNetPanels) {
+          if (panel.ripples.length === 0) continue;
+          const posAttr = panel.geo.attributes.position;
+          const arr = posAttr.array;
+          const base = panel.base;
+          for (let r = panel.ripples.length - 1; r >= 0; r--) {
+            panel.ripples[r].age += dt;
+            if (panel.ripples[r].age >= panel.ripples[r].maxAge) panel.ripples.splice(r, 1);
+          }
+          if (panel.ripples.length === 0) {
+            arr.set(base);
+            posAttr.needsUpdate = true;
+            continue;
+          }
+          const pushSign = panel.panelType === 'back' ? panel.side : (panel.panelType === 'sideL' ? -1 : 1);
+          for (let i = 0; i < arr.length; i += 3) {
+            const bx = base[i];
+            const by = base[i + 1];
+            const bz = base[i + 2];
+            // Pin outer frame edges slightly so net stays anchored to posts/stanchions
+            const edgeFade = Math.min(1, Math.max(0.08, 1 - Math.pow(Math.abs(by) / (GOAL_H * 0.52), 4)));
+            let disp = 0;
+            for (const rp of panel.ripples) {
+              const d = Math.hypot(bx - rp.lx, by - rp.ly);
+              const env = Math.exp(-rp.age * 2.5) * Math.exp(-d * 0.42);
+              const wave = Math.sin(d * 2.4 - rp.age * 16.5);
+              disp += rp.amp * env * (0.45 + 0.55 * wave) * edgeFade;
+            }
+            arr[i] = bx;
+            arr[i + 1] = by;
+            arr[i + 2] = bz + pushSign * disp;
+          }
+          posAttr.needsUpdate = true;
+        }
+      }
+
       // ==========================================
       // BALL OBJECT, SPIN PHYSICS & FLIGHT TRAIL
       // ==========================================
@@ -3348,6 +3733,24 @@
       );
       activeArrow.rotation.x = Math.PI;
       scene.add(activeArrow);
+
+      // Red Player 3D indicator (shown in Online P2P 1v1 Multiplayer)
+      const redActiveRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.95, 1.28, 32),
+        new THREE.MeshBasicMaterial({ color: 0xf43f5e, side: THREE.DoubleSide, transparent: true, opacity: 0.92 })
+      );
+      redActiveRing.rotation.x = -Math.PI / 2;
+      redActiveRing.position.y = 0.05;
+      redActiveRing.visible = false;
+      scene.add(redActiveRing);
+
+      const redActiveArrow = new THREE.Mesh(
+        new THREE.ConeGeometry(0.34, 0.68, 4),
+        new THREE.MeshBasicMaterial({ color: 0xf43f5e })
+      );
+      redActiveArrow.rotation.x = Math.PI;
+      redActiveArrow.visible = false;
+      scene.add(redActiveArrow);
 
       const passTargetRing = new THREE.Mesh(
         new THREE.RingGeometry(0.85, 1.08, 28),
@@ -3873,6 +4276,7 @@
 
       const players = [];
       let controlledPlayer = null;
+      let redControlledPlayer = null;
 
       function createPlayerMesh(team, info) {
         const group = new THREE.Group();
@@ -4149,6 +4553,16 @@
               diveCooldown: 0,
               // Throw-in pose flag
               isThrowing: false,
+              // Marseille Roulette, First-Touch Trap, Balance Stagger, Manual GK Dist
+              rouletteTimer: 0,
+              rouletteDir: 1,
+              rouletteCooldown: 0,
+              rouletteBaseFacing: 0,
+              settleUntil: 0,
+              lostUntil: 0,
+              manualDistTimer: 0,
+              tackleCooldown: 0,
+              possessSince: 0,
               ...parts
             });
           });
@@ -4175,6 +4589,109 @@
       }
       initPlayers();
       applyDifficultyStats(state.difficulty);
+
+      // 25届2班 替补席 (5名替补，覆盖门将/后卫/中场/前锋)
+      const BLUE_RESERVES_TEMPLATE = [
+        { num: 12, name: '赵明轩', pos: 'GK', isGK: true,  ovr: 83, talent: '🧤 稳健替补门神', stats: { pac: 74, sho: 64, pas: 80, dri: 72, def: 85, phy: 84 }, skin: 0xf1c27d, hair: 0x1a1a1a, boot: 0x38bdf8 },
+        { num: 15, name: '刘泽宇', pos: 'CB', isGK: false, ovr: 84, talent: '🛡️ 铁血补防中卫', stats: { pac: 80, sho: 62, pas: 79, dri: 76, def: 87, phy: 88 }, skin: 0xe0ac69, hair: 0x111827, boot: 0xf97316 },
+        { num: 16, name: '周奕辰', pos: 'CM', isGK: false, ovr: 85, talent: '🔋 永动机中场引擎', stats: { pac: 84, sho: 79, pas: 87, dri: 85, def: 80, phy: 84 }, skin: 0xf1c27d, hair: 0x1f2937, boot: 0x22c55e },
+        { num: 18, name: '林浩然', pos: 'LW', isGK: false, ovr: 86, talent: '⚡ 超级替补爆点', stats: { pac: 92, sho: 83, pas: 81, dri: 89, def: 58, phy: 76 }, skin: 0xf1c27d, hair: 0x0f172a, boot: 0xeab308 },
+        { num: 19, name: '吴宇航', pos: 'ST', isGK: false, ovr: 86, talent: '🎯 禁区终结尖刀', stats: { pac: 87, sho: 89, pas: 78, dri: 84, def: 52, phy: 85 }, skin: 0xe0ac69, hair: 0x18181b, boot: 0xef4444 }
+      ];
+      let blueReserves = [];
+      let subsRemaining = 5;
+      let selectedSubOut = null;
+
+      function resetBenchReserves() {
+        blueReserves = BLUE_RESERVES_TEMPLATE.map(r => ({ ...r, stats: { ...r.stats }, used: false }));
+        subsRemaining = 5;
+        selectedSubOut = null;
+      }
+      resetBenchReserves();
+
+      function applyPlayerIdentityVisual(p) {
+        const isBlue = p.team === 'blue';
+        const jerseyHex = p.isGK ? (isBlue ? '#eab308' : '#0d9488') : (isBlue ? '#2563eb' : '#dc2626');
+        const accentHex = p.isGK ? '#1e293b' : (isBlue ? '#1e40af' : '#991b1b');
+        const trimHex = isBlue ? '#f8fafc' : '#fef08a';
+        const newTex = createJerseyWrapTexture(jerseyHex, accentHex, trimHex, p.num, p.name);
+        p.group.traverse(obj => {
+          if (obj.isMesh && obj.material && obj.material.map && obj.geometry === SHARED_GEOS.chest) {
+            obj.material.map = newTex;
+            obj.material.needsUpdate = true;
+          }
+        });
+      }
+
+      function performSubstitution(outPlayer, reserveIdx) {
+        if (subsRemaining <= 0) { showToast('换人名额已用完！', 1400); return; }
+        const sub = blueReserves[reserveIdx];
+        if (!sub || sub.used || !outPlayer || outPlayer.sentOff) return;
+        if (outPlayer.isGK !== sub.isGK) {
+          showToast('门将只能与门将对位替换！', 1500);
+          return;
+        }
+        const oldName = `#${outPlayer.num} ${outPlayer.name}`;
+        outPlayer.num = sub.num;
+        outPlayer.name = sub.name;
+        outPlayer.ovr = sub.ovr;
+        outPlayer.talent = sub.talent;
+        outPlayer.baseOvr = sub.ovr;
+        outPlayer.baseStats = { ...sub.stats };
+        outPlayer.stats = { ...sub.stats };
+        outPlayer.speed = 5.0 + (sub.stats.pac / 100) * 7.9;
+        outPlayer.stamina = 100;
+        outPlayer.yellowCards = 0;
+        outPlayer.stunTimer = 0;
+        outPlayer.lostUntil = 0;
+        outPlayer.settleUntil = 0;
+        applyPlayerIdentityVisual(outPlayer);
+        sub.used = true;
+        subsRemaining--;
+        selectedSubOut = null;
+        lastHudPlayer = null;
+        renderBench();
+        showToast(`🔄 换人完成：#${sub.num} ${sub.name} 换下 ${oldName}`, 2400);
+      }
+
+      function renderBench() {
+        const onEl = document.getElementById('bench-onfield');
+        const resEl = document.getElementById('bench-reserves');
+        const cntEl = document.getElementById('bench-sub-count');
+        if (!onEl || !resEl || !cntEl) return;
+        cntEl.textContent = `剩余名额：${subsRemaining}/5`;
+        onEl.innerHTML = '';
+        resEl.innerHTML = '';
+
+        const blueField = players.filter(p => p.team === 'blue');
+        if (!selectedSubOut || selectedSubOut.sentOff) {
+          selectedSubOut = blueField.filter(p => !p.isGK && !p.sentOff).sort((a, b) => a.stamina - b.stamina)[0] || blueField[0];
+        }
+
+        blueField.forEach(p => {
+          const row = document.createElement('div');
+          row.className = 'bench-row' + (selectedSubOut === p ? ' selected' : '') + (p.sentOff ? ' disabled' : '');
+          const staPct = Math.round(p.stamina);
+          const staColor = staPct > 55 ? '#22c55e' : (staPct > 28 ? '#f59e0b' : '#ef4444');
+          const cards = (p.yellowCards > 0 ? '🟨'.repeat(p.yellowCards) : '') + (p.sentOff ? '🟥' : '');
+          row.innerHTML = `<span><b>#${p.num}</b> ${p.name} <small style="color:#94a3b8">${p.pos}</small> ${cards}</span><span class="bench-sta"><i style="width:${staPct}%;background:${staColor}"></i></span>`;
+          if (!p.sentOff) {
+            row.addEventListener('click', () => { selectedSubOut = p; renderBench(); });
+          }
+          onEl.appendChild(row);
+        });
+
+        blueReserves.forEach((r, idx) => {
+          const row = document.createElement('div');
+          const incompatible = selectedSubOut && (selectedSubOut.isGK !== r.isGK);
+          row.className = 'bench-row' + ((r.used || subsRemaining <= 0 || incompatible) ? ' disabled' : '');
+          row.innerHTML = `<span><b>#${r.num}</b> ${r.name} <small style="color:#94a3b8">${r.pos}</small></span><span style="color:#fbbf24;font-weight:800;">${r.used ? '已上场' : r.ovr}</span>`;
+          if (!r.used && subsRemaining > 0 && !incompatible) {
+            row.addEventListener('click', () => performSubstitution(selectedSubOut, idx));
+          }
+          resEl.appendChild(row);
+        });
+      }
 
       function resetPositions(kickoffTeam = 'blue') {
         ball.pos.set(0, BALL_R, 0);
@@ -4791,18 +5308,22 @@
             onTutorialAction(isSlide ? 'slide' : 'tackle');
           }
         }
-        if (defender.stunTimer > 0 || defender.sentOff) return;
+        if (defender.stunTimer > 0 || defender.sentOff || defender.tackleCooldown > 0) return;
+        const isHumanDef = (defender === controlledPlayer && !state.watchAI) || (netState.role === 'host' && defender === redControlledPlayer);
+        defender.tackleCooldown = isSlide ? 1.55 : (isHumanDef ? 0.72 : 1.38);
+
         const defNorm = (defender.stats ? defender.stats.def : 75) / 100;
         const phyNorm = (defender.stats ? defender.stats.phy : 75) / 100;
-        const reach = (isSlide ? 3.1 : 2.05) + defNorm * 0.85;
-        const boost = isSlide ? 13.5 : 5.0;
+        // Tighter, realistic tackle reach so dribblers have breathing room
+        const reach = (isSlide ? 2.25 : 1.52) + defNorm * (isSlide ? 0.55 : 0.42);
+        const boost = isSlide ? 12.2 : 4.2;
 
         defender.vel.x += Math.sin(defender.facing) * boost;
         defender.vel.z += Math.cos(defender.facing) * boost;
-        defender.kickAnim = 0.32;
+        defender.kickAnim = 0.30;
         if (isSlide) {
           defender.slideTimer = 0.54;
-          defender.stunTimer = Math.max(0.28, 0.56 - defNorm * 0.2);
+          defender.stunTimer = Math.max(0.32, 0.58 - defNorm * 0.18);
         }
 
         let hitOpp = null;
@@ -4816,23 +5337,37 @@
         const distToBall = Math.hypot(ball.pos.x - defender.posVec.x, ball.pos.z - defender.posVec.z);
         let wonBallCleanly = false;
 
-        if (distToBall <= reach && ball.pos.y < 1.65) {
+        if (distToBall <= reach && ball.pos.y < 1.55) {
           if (ball.owner && ball.owner.team !== defender.team) {
             const carrier = ball.owner;
             const carrierDri = (carrier.stats ? carrier.stats.dri : 75) / 100;
             const carrierPhy = (carrier.stats ? carrier.stats.phy : 75) / 100;
             const atkFx = Math.sin(carrier.facing), atkFz = Math.cos(carrier.facing);
             const defFx = Math.sin(defender.facing), defFz = Math.cos(defender.facing);
-            const fromBehind = isSlide && (atkFx * defFx + atkFz * defFz > 0.48);
+            const dotFacing = atkFx * defFx + atkFz * defFz;
+            const fromBehind = isSlide && (dotFacing > 0.45);
+            const shieldedBack = !isSlide && (dotFacing > 0.32);
+            const freshGrace = (performance.now() - (carrier.possessSince || 0)) < 420;
+            const inRoulette = carrier.rouletteTimer > 0;
 
-            const winProb = THREE.MathUtils.clamp(0.72 + (defNorm + phyNorm - carrierDri - carrierPhy) * 0.42 + (isSlide ? 0.14 : 0) - (fromBehind ? 0.25 : 0), 0.30, 0.96);
+            // Balanced steal rate: protects skilled dribbling, shielding & fresh receives
+            let winProb = 0.46 + (defNorm + phyNorm - carrierDri - carrierPhy) * 0.36;
+            if (isSlide) winProb += 0.14;
+            if (isHumanDef) winProb += 0.08;
+            if (fromBehind) winProb -= 0.28;
+            if (shieldedBack) winProb -= 0.22;
+            if (freshGrace) winProb -= 0.22;
+            if (inRoulette) winProb -= 0.30;
+            winProb = THREE.MathUtils.clamp(winProb, 0.14, isSlide ? 0.84 : 0.76);
+
             if (Math.random() <= winProb && !(fromBehind && Math.random() < 0.45)) {
               wonBallCleanly = true;
-              carrier.stunTimer = THREE.MathUtils.clamp(0.78 - carrierPhy * 0.25, 0.42, 0.72);
+              carrier.stunTimer = THREE.MathUtils.clamp(0.52 - carrierPhy * 0.16, 0.28, 0.48);
               ball.owner = defender;
+              defender.possessSince = performance.now();
               ball.lastTouchTeam = defender.team;
               ball.lastTouchPlayer = defender;
-              ball.pickupLock = 0.15;
+              ball.pickupLock = 0.22;
               sfx.playTackle();
               if (defender.team === 'blue') rumbleGamepad(110, 0.35, 0.55);
               if (defender.team === 'blue') {
@@ -4840,12 +5375,15 @@
                 if (!state.watchAI) controlledPlayer = defender;
               } else {
                 state.stats.tackleRed++;
+                if (netState.role === 'host') redControlledPlayer = defender;
               }
               if (isSlide) showToast(`🔥 #${defender.num} ${defender.name} 精准滑铲断球！`, 1050);
             } else {
+              // Missed standing tackle gives defender brief lunge recovery so they can't spam steals
+              if (!isSlide) defender.stunTimer = Math.max(defender.stunTimer, 0.26);
               sfx.playTackle();
               if (isSlide && !defender.isGK) {
-                carrier.stunTimer = 0.9;
+                carrier.stunTimer = 0.82;
                 const isRed = fromBehind && Math.random() < 0.32;
                 const card = isRed ? 'red' : (fromBehind || Math.random() < 0.62 ? 'yellow' : 'none');
                 commitFoul(defender, carrier, fromBehind ? '背后恶意飞铲' : '铲球犯规绊倒对手', card);
@@ -4855,14 +5393,17 @@
           } else if (!ball.owner) {
             wonBallCleanly = true;
             ball.owner = defender;
+            defender.possessSince = performance.now();
             ball.lastTouchTeam = defender.team;
             ball.lastTouchPlayer = defender;
             sfx.playTackle();
           }
+        } else if (!isSlide) {
+          defender.stunTimer = Math.max(defender.stunTimer, 0.20);
         }
 
-        if (isSlide && !wonBallCleanly && !defender.isGK && hitOpp && hitOppDist < 2.25) {
-          hitOpp.stunTimer = 0.95;
+        if (isSlide && !wonBallCleanly && !defender.isGK && hitOpp && hitOppDist < 2.15) {
+          hitOpp.stunTimer = 0.90;
           sfx.playTackle();
           const isRed = Math.random() < 0.28;
           commitFoul(defender, hitOpp, isRed ? '无球恶意亮鞋钉飞铲' : '危险铲球放倒对手', isRed ? 'red' : 'yellow');
@@ -5014,10 +5555,44 @@
           const taker = setPiece.taker;
           taker.posVec.set(setPiece.spot.x - atkDir * 1.4, 0, setPiece.spot.z);
           taker.facing = isBlue ? Math.PI / 2 : -Math.PI / 2;
+
+          // 4-Man Jumping Free-Kick Wall when within 38m of defending goal!
+          wallState.active = false;
+          wallState.players = [];
+          wallState.jumpTimer = 0;
+          wallState.expireTimer = 0;
+          const targetGoalX = isBlue ? HALF_W : -HALF_W;
+          const gxDx = targetGoalX - setPiece.spot.x;
+          const gxDz = 0 - setPiece.spot.z;
+          const distToGoal = Math.hypot(gxDx, gxDz);
+
+          if (distToGoal <= 38 && distToGoal > 11) {
+            const dirX = gxDx / distToGoal;
+            const dirZ = gxDz / distToGoal;
+            const perpX = -dirZ;
+            const perpZ = dirX;
+            const wallCenterX = setPiece.spot.x + dirX * 9.6;
+            const wallCenterZ = setPiece.spot.z + dirZ * 9.6;
+            const wallCands = players
+              .filter(p => p.team !== setPiece.team && !p.isGK && !p.sentOff)
+              .sort((a, b) => (b.stats ? b.stats.phy : 75) - (a.stats ? a.stats.phy : 75))
+              .slice(0, 4);
+            wallCands.forEach((wp, idx) => {
+              const offset = (idx - (wallCands.length - 1) / 2) * 0.92;
+              wp.posVec.set(
+                THREE.MathUtils.clamp(wallCenterX + perpX * offset, -HALF_W + 2, HALF_W - 2),
+                0,
+                THREE.MathUtils.clamp(wallCenterZ + perpZ * offset, -HALF_H + 2, HALF_H - 2)
+              );
+              wp.facing = Math.atan2(-dirX, -dirZ);
+              wallState.players.push(wp);
+            });
+            wallState.active = wallState.players.length > 0;
+          }
+
           players.forEach(p => {
-            if (p === taker || p.isGK) return;
+            if (p === taker || p.isGK || wallState.players.includes(p)) return;
             if (p.team !== setPiece.team) {
-              // Opponents respect 10m free-kick distance
               const d = p.posVec.distanceTo(setPiece.spot);
               if (d < 11) {
                 p.posVec.set(
@@ -5179,6 +5754,14 @@
 
         const exemptOffside = setPiece.type === 'goalkick' || setPiece.type === 'throwin' || setPiece.type === 'corner';
         kickBall(taker, launch.vx, launch.vy, launch.vz, 0.72, launch.spinY, launch.color, setPiece.type === 'throwin' ? 1.25 : 0.95, exemptOffside);
+        if (setPiece.type === 'freekick' && wallState.active && wallState.players.length > 0) {
+          wallState.jumpTimer = 0.64;
+          wallState.expireTimer = 1.4;
+          wallState.players.forEach(wp => { wp.jumpTimer = 0.62; });
+        } else {
+          wallState.active = false;
+          wallState.players = [];
+        }
         showToast(launch.label, 1200);
 
         hidePreviewArc();
@@ -5259,10 +5842,76 @@
       // ==========================================
       // PLAYER & AI UPDATE LOOP (WITH GK DIVING SAVES)
       // ==========================================
+      function startRoulette(p) {
+        if (!p || ball.owner !== p || p.isGK || p.stunTimer > 0 || p.rouletteTimer > 0 || p.rouletteCooldown > 0) return false;
+        p.rouletteTimer = 0.48;
+        p.rouletteCooldown = 2.6;
+        p.rouletteBaseFacing = p.facing;
+        p.rouletteDir = (Math.sin(p.facing) * input.moveZ - Math.cos(p.facing) * input.moveX) >= 0 ? 1 : -1;
+        p.stamina = Math.max(0, p.stamina - 8);
+        const driNorm = (p.stats ? p.stats.dri : 80) / 100;
+
+        // Check nearby defenders for DRI vs DEF skill-move duel
+        let beatAny = false;
+        let robbed = false;
+        for (const opp of players) {
+          if (opp.team === p.team || opp.sentOff || opp.isGK) continue;
+          const d = opp.posVec.distanceTo(p.posVec);
+          if (d < 2.6) {
+            const defNorm = (opp.stats ? opp.stats.def : 80) / 100;
+            const successProb = THREE.MathUtils.clamp(0.58 + (driNorm - defNorm) * 0.95, 0.28, 0.92);
+            if (Math.random() < successProb) {
+              opp.stunTimer = Math.max(opp.stunTimer, 0.56);
+              opp.lostUntil = performance.now() + 650;
+              beatAny = true;
+            } else {
+              // High-DEF opponent reads the spin and pokes it free
+              ball.owner = null;
+              ball.pickupLock = 0.25;
+              const awayX = opp.posVec.x - p.posVec.x;
+              const awayZ = opp.posVec.z - p.posVec.z;
+              const ad = Math.hypot(awayX, awayZ) || 1;
+              ball.vel.set((awayX / ad) * 9, 1.5, (awayZ / ad) * 9);
+              p.rouletteTimer = 0;
+              p.stunTimer = 0.35;
+              robbed = true;
+              if (opp.team === 'blue') state.stats.cutsBlue++; else state.stats.cutsRed++;
+              showToast('🛡️ 马赛回旋被识破断球！', 1200);
+              break;
+            }
+          }
+        }
+        if (!robbed) {
+          sfx.playKick(0.35, 1.32);
+          showToast(beatAny ? '🌀 马赛回旋过人！晃倒防守！' : '🌀 马赛回旋！', 1250);
+          rumbleGamepad(65, 0.25, 0.35);
+        }
+        return !robbed;
+      }
+
       function updateHumanPlayer(p, dt) {
+        if (p.rouletteCooldown > 0) p.rouletteCooldown = Math.max(0, p.rouletteCooldown - dt);
         if (p.stunTimer > 0) {
           p.vel.multiplyScalar(0.85);
           p.posVec.addScaledVector(p.vel, dt);
+          return;
+        }
+
+        // Active Marseille Roulette 360° sidestep burst
+        if (p.rouletteTimer > 0) {
+          p.rouletteTimer = Math.max(0, p.rouletteTimer - dt);
+          const prog = 1 - p.rouletteTimer / 0.48;
+          const fwdX = Math.sin(p.rouletteBaseFacing);
+          const fwdZ = Math.cos(p.rouletteBaseFacing);
+          const sideX = Math.cos(p.rouletteBaseFacing) * p.rouletteDir;
+          const sideZ = -Math.sin(p.rouletteBaseFacing) * p.rouletteDir;
+          const burstSpd = p.speed * 1.18;
+          const latBoost = Math.sin(prog * Math.PI) * 3.8;
+          p.vel.x = fwdX * burstSpd + sideX * latBoost;
+          p.vel.z = fwdZ * burstSpd + sideZ * latBoost;
+          p.posVec.x += p.vel.x * dt;
+          p.posVec.z += p.vel.z * dt;
+          p.facing = p.rouletteBaseFacing + p.rouletteDir * prog * Math.PI * 2;
           return;
         }
 
@@ -5293,13 +5942,31 @@
         else p.stamina = Math.min(100, p.stamina + (11 + phyNorm * 6) * dt);
 
         const hasBall = ball.owner === p;
+        const nowMs = performance.now();
         let maxSpeed = p.speed * (wantSprint ? (1.24 + (p.stats.pac / 100) * 0.14) : 1.0);
         // High DRI loses almost no speed while dribbling
         if (hasBall) maxSpeed *= (0.84 + driNorm * 0.13);
+        if (nowMs < p.settleUntil) maxSpeed *= 0.62;
+        if (nowMs < p.lostUntil) maxSpeed *= 0.68;
 
-        // Receive Assist: gently step toward incoming loose pass when stick is idle
+        // Receive Assist & Hold-J Continuous Defensive Pressing
         let moveTargetX = mx * maxSpeed;
         let moveTargetZ = mz * maxSpeed;
+        const isPressing = !hasBall && (input.pressing || keys['KeyJ'] || keys['KeyZ']) && !state.watchAI && !state.isTutorial;
+        if (isPressing && (!ball.owner || ball.owner.team !== p.team)) {
+          const pressTarget = ball.owner ? ball.owner.posVec : ball.pos;
+          const px = pressTarget.x - p.posVec.x;
+          const pz = pressTarget.z - p.posVec.z;
+          const pd = Math.hypot(px, pz);
+          if (pd > 0.25) {
+            const pressSpd = maxSpeed * (pd > 3.5 ? 1.04 : 0.92);
+            moveTargetX = (px / pd) * pressSpd;
+            moveTargetZ = (pz / pd) * pressSpd;
+          }
+          if (ball.owner && ball.owner.team !== p.team && pd < 1.85 && p.stunTimer <= 0) {
+            executeTackle(p, false);
+          }
+        }
         if (!hasBall && len < 0.15 && (ball.intendedReceiver === p || performance.now() < input.receiveUntil)) {
           const ip = interceptPoint(0.22);
           const rx = ip.x - p.posVec.x;
@@ -5344,9 +6011,34 @@
         const goalX = isBlue ? -HALF_W + 2.2 : HALF_W - 2.2;
         if (gk.diveCooldown > 0) gk.diveCooldown = Math.max(0, gk.diveCooldown - dt);
 
-        // If GK holds ball, quickly distribute (in tutorial, hold briefly so tutorial auto-resets ball to player)
+        // If GK holds ball: Blue GK gives player 3.5s manual distribution window (roll / throw / punt)
         if (ball.owner === gk) {
           if (state.isTutorial) return;
+          if (isBlue && !state.watchAI) {
+            if (gk.manualDistTimer <= 0) {
+              gk.manualDistTimer = 3.5;
+              showToast('🧤 门将持球：J手抛地滚球 · U/L长传 · K大脚开球', 2000);
+            }
+            gk.manualDistTimer -= dt;
+            // Allow aiming with WASD / stick / joystick while holding ball
+            let aimX = 0, aimZ = 0;
+            if (keys['KeyW'] || keys['ArrowUp']) aimZ -= 1;
+            if (keys['KeyS'] || keys['ArrowDown']) aimZ += 1;
+            if (keys['KeyA'] || keys['ArrowLeft']) aimX -= 1;
+            if (keys['KeyD'] || keys['ArrowRight']) aimX += 1;
+            if (Math.hypot(input.gpX, input.gpZ) > 0.15) { aimX = input.gpX; aimZ = input.gpZ; }
+            else if (Math.hypot(input.joyX, input.joyZ) > 0.15) { aimX = input.joyX; aimZ = input.joyZ; }
+            if (Math.hypot(aimX, aimZ) > 0.15) {
+              gk.facing = Math.atan2(Math.max(0.2, aimX), aimZ);
+            } else {
+              gk.facing = Math.PI / 2;
+            }
+            if (gk.manualDistTimer <= 0) {
+              executePass(gk, 'ground', 0.65);
+              gk.manualDistTimer = 0;
+            }
+            return;
+          }
           gk.aiDecisionTimer -= dt;
           if (gk.aiDecisionTimer <= 0) {
             gk.facing = isBlue ? Math.PI / 2 : -Math.PI / 2;
@@ -5354,6 +6046,8 @@
             gk.aiDecisionTimer = 0.6;
           }
           return;
+        } else if (gk.manualDistTimer > 0) {
+          gk.manualDistTimer = 0;
         }
 
         // Active Diving Save Motion
@@ -5373,17 +6067,25 @@
           if (!ball.owner && ball.pickupLock <= 0 && distXZ < 2.35 && ball.pos.y <= reachY) {
             const shotSpeed = Math.hypot(ball.vel.x, ball.vel.z);
             const outDir = isBlue ? 1 : -1;
-            if (shotSpeed > 20 || Math.abs(ball.spinY) > 4) {
-              // Spectacular fingertip parry (often wide for a corner kick!)
-              const parryZ = Math.sign(ball.pos.z || (Math.random() - 0.5)) * (9 + Math.random() * 8);
-              kickBall(gk, outDir * (6 + Math.random() * 6), 4.2 + Math.random() * 2.5, parryZ, 0.55, 0, 0x38bdf8, 1.2);
-              showToast('门将飞身单掌扑救！', 1400);
+            if (isBlue) state.stats.savesBlue++; else state.stats.savesRed++;
+            if (shotSpeed > 25.5 && Math.random() < 0.45) {
+              // Tier 3: Spill rebound into danger area for follow-up shot!
+              const spillZ = ball.pos.z + (Math.random() - 0.5) * 6;
+              kickBall(gk, outDir * (7.5 + Math.random() * 4.5), 2.2 + Math.random() * 1.4, (spillZ - gk.posVec.z) * 1.2, 0.42, 0, 0xfbbf24, 1.08);
+              showToast('🧤 门将扑球脱手！补射机会！', 1400);
+            } else if (shotSpeed > 18.5 || Math.abs(ball.spinY) > 3.5 || ball.pos.y > 2.2) {
+              // Tier 2: Fingertip tip over bar / wide for corner
+              const parryZ = Math.sign(ball.pos.z || (Math.random() - 0.5)) * (10 + Math.random() * 7);
+              kickBall(gk, outDir * (3.5 + Math.random() * 4.0), 5.6 + Math.random() * 2.4, parryZ, 0.55, 0, 0x38bdf8, 1.22);
+              showToast('🧤 门将飞身指尖托出底线！', 1400);
             } else {
+              // Tier 1: Clean catch
               ball.owner = gk;
               ball.lastTouchTeam = gk.team;
               ball.lastTouchPlayer = gk;
               gk.aiDecisionTimer = 0.6;
-              showToast('门将飞身抱住皮球！', 1300);
+              gk.manualDistTimer = isBlue && !state.watchAI ? 3.5 : 0;
+              showToast('🧤 门将飞身稳稳抱住皮球！', 1300);
             }
           }
           return;
@@ -5497,15 +6199,18 @@
             const outDir = isBlue ? 1 : -1;
             kickBall(gk, outDir * 29, 10.0, (Math.random() - 0.5) * 12, 0.75, 0, 0x38bdf8, 0.92);
             showToast('门将禁区外大脚解围！', 1300);
-          } else if (shotSpeed > 22 && Math.random() < 0.45) {
+          } else if (shotSpeed > 21 && Math.random() < 0.52) {
+            if (isBlue) state.stats.savesBlue++; else state.stats.savesRed++;
             const outDir = isBlue ? 1 : -1;
-            kickBall(gk, outDir * 13, 4.5, (Math.random() - 0.5) * 14, 0.5);
-            showToast('精彩扑救！', 1200);
+            kickBall(gk, outDir * (8 + Math.random() * 5), 2.8 + Math.random() * 2.2, (Math.random() - 0.5) * 11, 0.48);
+            showToast(shotSpeed > 25 ? '🧤 门将极限挡出！禁区补射！' : '🧤 精彩扑救！', 1250);
           } else {
+            if (shotSpeed > 9) { if (isBlue) state.stats.savesBlue++; else state.stats.savesRed++; }
             ball.owner = gk;
             ball.lastTouchTeam = gk.team;
             ball.lastTouchPlayer = gk;
             gk.aiDecisionTimer = 0.55;
+            gk.manualDistTimer = isBlue && !state.watchAI ? 3.5 : 0;
           }
         }
       }
@@ -5875,9 +6580,9 @@
 
             if (!ball.owner && ball.pos.y >= 1.25 && ball.pos.y <= 3.8 && distToBall < 3.4 && Math.random() < 0.14) {
               executeHeaderDuel(p, false);
-            } else if (ball.owner && ball.owner.team !== p.team && distToBall < 2.5 && Math.random() < 0.095 * diff.aiReaction) {
+            } else if (ball.owner && ball.owner.team !== p.team && p.tackleCooldown <= 0 && distToBall < 1.92 && Math.random() < 0.026 * diff.aiReaction) {
               p.facing = Math.atan2(ball.pos.x - p.posVec.x, ball.pos.z - p.posVec.z);
-              const doRiskySlide = distToBall > 1.75 && Math.random() < 0.14;
+              const doRiskySlide = distToBall > 1.55 && Math.random() < 0.09;
               executeTackle(p, doRiskySlide);
             }
           } else if (!isBlue && p === secondClosest && ball.owner && ball.owner.team === 'blue') {
@@ -5937,13 +6642,27 @@
             const dist = Math.hypot(dx, dz);
             const minDist = PLAYER_R * 2;
             if (dist > 0.001 && dist < minDist) {
-              const overlap = (minDist - dist) * 0.5;
+              const massA = (a.stats ? (a.stats.phy * 0.72 + a.stats.dri * 0.28) : 78) * (0.65 + 0.35 * (a.stamina / 100));
+              const massB = (b.stats ? (b.stats.phy * 0.72 + b.stats.dri * 0.28) : 78) * (0.65 + 0.35 * (b.stamina / 100));
+              const totalM = massA + massB;
+              const pushA = (massB / totalM) * (minDist - dist);
+              const pushB = (massA / totalM) * (minDist - dist);
               const nx = dx / dist;
               const nz = dz / dist;
-              a.posVec.x -= nx * overlap;
-              a.posVec.z -= nz * overlap;
-              b.posVec.x += nx * overlap;
-              b.posVec.z += nz * overlap;
+              a.posVec.x -= nx * pushA;
+              a.posVec.z -= nz * pushA;
+              b.posVec.x += nx * pushB;
+              b.posVec.z += nz * pushB;
+
+              // Physical shoulder-to-shoulder stagger when opponents collide at speed
+              if (a.team !== b.team && state.mode === 'playing') {
+                const relSpd = Math.hypot(a.vel.x - b.vel.x, a.vel.z - b.vel.z);
+                if (relSpd > 6.5) {
+                  const nowMs = performance.now();
+                  if (massA - massB >= 11) b.lostUntil = Math.max(b.lostUntil, nowMs + 360);
+                  else if (massB - massA >= 11) a.lostUntil = Math.max(a.lostUntil, nowMs + 360);
+                }
+              }
             }
           }
         }
@@ -5956,6 +6675,7 @@
             continue;
           }
           if (p.stunTimer > 0) p.stunTimer = Math.max(0, p.stunTimer - dt);
+          if (p.tackleCooldown > 0) p.tackleCooldown = Math.max(0, p.tackleCooldown - dt);
           if (p.kickAnim > 0) p.kickAnim = Math.max(0, p.kickAnim - dt);
           if (p.slideTimer > 0) p.slideTimer = Math.max(0, p.slideTimer - dt);
           if (p.jumpTimer > 0) p.jumpTimer = Math.max(0, p.jumpTimer - dt);
@@ -6238,9 +6958,11 @@
         if (scoringTeam === 'blue') {
           state.scoreBlue++;
           state.lastKickTeam = 'red';
+          triggerNetRipple(1, new THREE.Vector3(HALF_W + GOAL_D, Math.max(0.4, ball.pos.y), ball.pos.z), Math.max(0.7, ball.vel.length() / 22));
         } else {
           state.scoreRed++;
           state.lastKickTeam = 'blue';
+          triggerNetRipple(-1, new THREE.Vector3(-HALF_W - GOAL_D, Math.max(0.4, ball.pos.y), ball.pos.z), Math.max(0.7, ball.vel.length() / 22));
         }
 
         document.getElementById('score-blue').textContent = state.scoreBlue;
@@ -6330,14 +7052,27 @@
       function updateBall(dt) {
         if (ball.pickupLock > 0) ball.pickupLock = Math.max(0, ball.pickupLock - dt);
 
+        if (wallState.active) {
+          if (wallState.jumpTimer > 0) wallState.jumpTimer = Math.max(0, wallState.jumpTimer - dt);
+          if (wallState.expireTimer > 0) {
+            wallState.expireTimer = Math.max(0, wallState.expireTimer - dt);
+            if (wallState.expireTimer <= 0) { wallState.active = false; wallState.players = []; }
+          }
+        }
+
         if (ball.owner) {
           const p = ball.owner;
-          const dribbleDist = 0.96 + Math.min(0.34, Math.hypot(p.vel.x, p.vel.z) * 0.024);
+          const pSpd = Math.hypot(p.vel.x, p.vel.z);
+          // Rhythmic stride dribbling: ball taps slightly ahead in sync with running cadence
+          const stridePulse = pSpd > 1.2 ? Math.abs(Math.sin(p.runCycle)) * Math.min(0.24, pSpd * 0.018) : 0;
+          const rouletteTuck = p.rouletteTimer > 0 ? -0.22 : 0;
+          const dribbleDist = 0.84 + Math.min(0.30, pSpd * 0.022) + stridePulse + rouletteTuck;
           const targetX = p.posVec.x + Math.sin(p.facing) * dribbleDist;
           const targetZ = p.posVec.z + Math.cos(p.facing) * dribbleDist;
 
-          ball.pos.x += (targetX - ball.pos.x) * Math.min(1, dt * 24);
-          ball.pos.z += (targetZ - ball.pos.z) * Math.min(1, dt * 24);
+          const followRate = p.rouletteTimer > 0 ? 34 : 24;
+          ball.pos.x += (targetX - ball.pos.x) * Math.min(1, dt * followRate);
+          ball.pos.z += (targetZ - ball.pos.z) * Math.min(1, dt * followRate);
           ball.pos.y = BALL_R;
           ball.vel.set(p.vel.x, 0, p.vel.z);
           ball.spinY = 0;
@@ -6347,59 +7082,202 @@
 
           if (p.team === 'blue' && !p.isGK && !state.isTutorial) controlledPlayer = p;
         } else {
-          // Magnus lateral curve force
-          const hSpd = Math.hypot(ball.vel.x, ball.vel.z);
-          if (Math.abs(ball.spinY) > 0.05 && hSpd > 1.0) {
-            const ux = ball.vel.x / hSpd;
-            const uz = ball.vel.z / hSpd;
-            ball.vel.x += -uz * ball.spinY * hSpd * 0.048 * dt;
-            ball.vel.z += ux * ball.spinY * hSpd * 0.048 * dt;
-            ball.spinY *= Math.pow(0.62, dt);
-          }
+          // 120Hz Substep Flight Physics (air/roll drag, Magnus spin, continuous goalpost & swept block collision)
+          const subSteps = Math.max(1, Math.min(8, Math.ceil(dt * 120)));
+          const subDt = dt / subSteps;
+          let postClangedThisFrame = false;
+          let flightBlocked = false;
+          const prevPos = new THREE.Vector3();
 
-          ball.vel.y -= GRAVITY * dt;
-          ball.pos.addScaledVector(ball.vel, dt);
+          for (let step = 0; step < subSteps; step++) {
+            prevPos.copy(ball.pos);
 
-          if (ball.pos.y <= BALL_R) {
-            ball.pos.y = BALL_R;
-            if (Math.abs(ball.vel.y) > 1.6) {
-              ball.vel.y = -ball.vel.y * 0.54;
-            } else {
-              ball.vel.y = 0;
+            // Magnus lateral curve force
+            const hSpd = Math.hypot(ball.vel.x, ball.vel.z);
+            if (Math.abs(ball.spinY) > 0.05 && hSpd > 1.0) {
+              const ux = ball.vel.x / hSpd;
+              const uz = ball.vel.z / hSpd;
+              ball.vel.x += -uz * ball.spinY * hSpd * 0.052 * subDt;
+              ball.vel.z += ux * ball.spinY * hSpd * 0.052 * subDt;
+              ball.spinY *= Math.pow(0.64, subDt);
             }
-            const friction = Math.pow(0.28, dt);
-            ball.vel.x *= friction;
-            ball.vel.z *= friction;
-            ball.spinY *= Math.pow(0.25, dt);
-          } else {
-            const drag = Math.pow(0.86, dt);
-            ball.vel.x *= drag;
-            ball.vel.z *= drag;
-          }
 
-          // Goalposts & Crossbar collision
-          [-1, 1].forEach(side => {
-            const gx = side * HALF_W;
-            if (Math.abs(ball.pos.x - gx) < 0.75) {
-              [-GOAL_W / 2, GOAL_W / 2].forEach(pz => {
-                const distPost = Math.hypot(ball.pos.x - gx, ball.pos.z - pz);
-                if (distPost < BALL_R + 0.16 && ball.pos.y < GOAL_H + 0.2) {
-                  ball.vel.x = -ball.vel.x * 0.7;
-                  ball.vel.z += (ball.pos.z - pz) * 5;
-                  ball.pos.x = gx - side * (BALL_R + 0.2);
-                  sfx.playPostClang();
-                  showToast('击中立柱！', 1100);
+            ball.vel.y -= GRAVITY * subDt;
+            ball.pos.addScaledVector(ball.vel, subDt);
+
+            // Ground bounce with realistic energy loss & turf rolling friction
+            if (ball.pos.y <= BALL_R) {
+              ball.pos.y = BALL_R;
+              if (Math.abs(ball.vel.y) > 1.35) {
+                ball.vel.y = -ball.vel.y * 0.56;
+                ball.vel.x *= 0.94;
+                ball.vel.z *= 0.94;
+              } else {
+                ball.vel.y = 0;
+              }
+              const rollFric = Math.pow(0.30, subDt);
+              ball.vel.x *= rollFric;
+              ball.vel.z *= rollFric;
+              ball.spinY *= Math.pow(0.24, subDt);
+            } else {
+              const airDrag = Math.pow(0.87, subDt);
+              ball.vel.x *= airDrag;
+              ball.vel.z *= airDrag;
+            }
+
+            // Continuous segment-to-cylinder Goalposts & Crossbar collision
+            if (!postClangedThisFrame) {
+              const postR = 0.14;
+              const hitR = BALL_R + postR;
+              for (const side of [-1, 1]) {
+                const gx = side * HALF_W;
+                if (Math.min(prevPos.x, ball.pos.x) <= gx + hitR && Math.max(prevPos.x, ball.pos.x) >= gx - hitR) {
+                  // Left & right vertical posts (closest point on XZ segment to post center)
+                  const segX = ball.pos.x - prevPos.x;
+                  const segZ = ball.pos.z - prevPos.z;
+                  const segLen2 = segX * segX + segZ * segZ || 1e-6;
+                  for (const pz of [-GOAL_W / 2, GOAL_W / 2]) {
+                    const t = THREE.MathUtils.clamp(((gx - prevPos.x) * segX + (pz - prevPos.z) * segZ) / segLen2, 0, 1);
+                    const cx = prevPos.x + segX * t;
+                    const cz = prevPos.z + segZ * t;
+                    const cy = prevPos.y + (ball.pos.y - prevPos.y) * t;
+                    const dxp = cx - gx;
+                    const dzp = cz - pz;
+                    const distPost = Math.hypot(dxp, dzp);
+                    if (distPost < hitR && cy <= GOAL_H + postR) {
+                      const nx = (dxp / (distPost || 1));
+                      const nz = (dzp / (distPost || 1));
+                      const vn = ball.vel.x * nx + ball.vel.z * nz;
+                      if (vn < 0) {
+                        ball.vel.x = (ball.vel.x - 1.72 * vn * nx) * 0.78;
+                        ball.vel.z = (ball.vel.z - 1.72 * vn * nz) * 0.78;
+                      } else {
+                        ball.vel.x = -ball.vel.x * 0.7;
+                      }
+                      ball.pos.x = gx + nx * (hitR + 0.04);
+                      ball.pos.z = pz + nz * (hitR + 0.04);
+                      sfx.playPostClang();
+                      showToast('击中立柱！', 1100);
+                      postClangedThisFrame = true;
+                      break;
+                    }
+                  }
+                  // Horizontal crossbar (closest point on XY segment to (gx, GOAL_H))
+                  if (!postClangedThisFrame) {
+                    const segY = ball.pos.y - prevPos.y;
+                    const segXY2 = segX * segX + segY * segY || 1e-6;
+                    const tb = THREE.MathUtils.clamp(((gx - prevPos.x) * segX + (GOAL_H - prevPos.y) * segY) / segXY2, 0, 1);
+                    const bx = prevPos.x + segX * tb;
+                    const by = prevPos.y + segY * tb;
+                    const bz = prevPos.z + segZ * tb;
+                    const dxb = bx - gx;
+                    const dyb = by - GOAL_H;
+                    const distBar = Math.hypot(dxb, dyb);
+                    if (Math.abs(bz) <= GOAL_W / 2 + postR && distBar < hitR) {
+                      const nx = dxb / (distBar || 1);
+                      const ny = dyb / (distBar || 1);
+                      const vn = ball.vel.x * nx + ball.vel.y * ny;
+                      if (vn < 0) {
+                        ball.vel.x = (ball.vel.x - 1.72 * vn * nx) * 0.76;
+                        ball.vel.y = (ball.vel.y - 1.72 * vn * ny) * 0.76 + 1.2;
+                      } else {
+                        ball.vel.x = -ball.vel.x * 0.68;
+                        ball.vel.y = Math.abs(ball.vel.y) * 0.55 + 2.0;
+                      }
+                      ball.pos.x = gx + nx * (hitR + 0.04);
+                      ball.pos.y = GOAL_H + ny * (hitR + 0.04);
+                      sfx.playPostClang();
+                      showToast('击中横梁！', 1100);
+                      postClangedThisFrame = true;
+                    }
+                  }
                 }
-              });
-              if (Math.abs(ball.pos.z) <= GOAL_W / 2 && Math.abs(ball.pos.y - GOAL_H) < BALL_R + 0.18) {
-                ball.vel.x = -ball.vel.x * 0.68;
-                ball.vel.y = Math.abs(ball.vel.y) * 0.6 + 2.5;
-                ball.pos.x = gx - side * (BALL_R + 0.2);
-                sfx.playPostClang();
-                showToast('击中横梁！', 1100);
               }
             }
-          });
+
+            // 4-Man Jumping Free-Kick Wall block check
+            if (!flightBlocked && wallState.active && state.mode === 'playing' && ball.pickupLock <= 0.08) {
+              const wallJumpBoost = wallState.jumpTimer > 0 ? Math.sin((wallState.jumpTimer / 0.64) * Math.PI) * 0.68 : 0;
+              for (const wp of wallState.players) {
+                if (wp.sentOff) continue;
+                const dWall = Math.hypot(ball.pos.x - wp.posVec.x, ball.pos.z - wp.posVec.z);
+                if (dWall < 0.72 + BALL_R && ball.pos.y < 1.98 + wallJumpBoost) {
+                  ball.vel.x = -ball.vel.x * 0.42 + (Math.random() - 0.5) * 4;
+                  ball.vel.z = ball.vel.z * 0.45 + (Math.random() - 0.5) * 6;
+                  ball.vel.y = Math.max(2.4, Math.abs(ball.vel.y) * 0.45);
+                  ball.lastTouchTeam = wp.team;
+                  ball.lastTouchPlayer = wp;
+                  if (wp.team === 'blue') state.stats.blocksBlue++; else state.stats.blocksRed++;
+                  sfx.playKick(0.45, 0.8);
+                  showToast('🧱 任意球击中人墙弹出！', 1200);
+                  wallState.active = false;
+                  flightBlocked = true;
+                  break;
+                }
+              }
+            }
+
+            // Swept Shot-Block & Fast-Pass Interception (contestFlight)
+            if (!flightBlocked && state.mode === 'playing' && ball.pickupLock <= 0.06 && ball.pos.y < 1.95) {
+              const curSpd = Math.hypot(ball.vel.x, ball.vel.z);
+              if (curSpd > 14.5) {
+                const segX = ball.pos.x - prevPos.x;
+                const segZ = ball.pos.z - prevPos.z;
+                const segLen2 = segX * segX + segZ * segZ || 1e-6;
+                for (const def of players) {
+                  if (def.sentOff || def.isGK || def.team === ball.lastTouchTeam || def.stunTimer > 0 || def.tackleCooldown > 0) continue;
+                  const t = THREE.MathUtils.clamp(((def.posVec.x - prevPos.x) * segX + (def.posVec.z - prevPos.z) * segZ) / segLen2, 0, 1);
+                  const cx = prevPos.x + segX * t;
+                  const cz = prevPos.z + segZ * t;
+                  const d = Math.hypot(cx - def.posVec.x, cz - def.posVec.z);
+                  const defNorm = (def.stats ? def.stats.def : 80) / 100;
+                  const defReach = 0.44 + BALL_R + defNorm * 0.14;
+                  if (d < defReach) {
+                    def.tackleCooldown = 0.55; // Prevent 8-substep re-rolling on the same pass!
+                    const isShotZone = Math.abs(def.posVec.x) > HALF_W - 24;
+                    if (isShotZone && curSpd > 19.5 && Math.random() < (0.48 + defNorm * 0.25)) {
+                      // Dramatic shot block!
+                      ball.vel.x = -ball.vel.x * 0.36 + (Math.random() - 0.5) * 5;
+                      ball.vel.z = ball.vel.z * 0.45 + (Math.random() - 0.5) * 8;
+                      ball.vel.y = 2.6 + Math.random() * 2.2;
+                      ball.spinY = 0;
+                      ball.lastTouchTeam = def.team;
+                      ball.lastTouchPlayer = def;
+                      ball.pickupLock = 0.16;
+                      if (def.team === 'blue') state.stats.blocksBlue++; else state.stats.blocksRed++;
+                      sfx.playKick(0.5, 0.78);
+                      showToast(`🛡️ #${def.num} ${def.name} 关键封堵射门！`, 1200);
+                      flightBlocked = true;
+                      break;
+                    } else if (curSpd < 20.5 && ball.pos.y < 1.15 && Math.random() < (0.30 + defNorm * 0.22)) {
+                      // Clean pass interception (only when right on the ball line)
+                      ball.vel.multiplyScalar(0.32);
+                      ball.owner = def;
+                      def.possessSince = performance.now();
+                      ball.lastTouchTeam = def.team;
+                      ball.lastTouchPlayer = def;
+                      ball.intendedReceiver = null;
+                      ball.spinY = 0;
+                      def.settleUntil = performance.now() + 180;
+                      if (def.team === 'blue') {
+                        state.stats.cutsBlue++;
+                        if (!state.isTutorial) controlledPlayer = def;
+                      } else {
+                        state.stats.cutsRed++;
+                        if (netState.role === 'host') redControlledPlayer = def;
+                      }
+                      sfx.playKick(0.28, 1.1);
+                      showToast(`⚡ #${def.num} ${def.name} 抢先拦截断球！`, 1100);
+                      flightBlocked = true;
+                      break;
+                    }
+                  }
+                }
+              }
+            }
+
+            if (ball.owner) break;
+          }
         }
 
         // Unconditional Goal Detection (works for shots, chips, curls, AND dribbling in!)
@@ -6462,12 +7340,13 @@
         // Pickup loose ball (also allows aerial header/volley control when low enough)
         if (!ball.owner && state.mode === 'playing' && ball.pickupLock <= 0 && ball.pos.y < 1.55) {
           let picker = null;
-          let bestD = 1.48;
+          let bestD = 1.42;
           for (const p of players) {
             if (p.stunTimer > 0 || p.sentOff) continue;
-            const d = Math.hypot(ball.pos.x - p.posVec.x, ball.pos.z - p.posVec.z);
-            if (d < bestD) {
-              bestD = d;
+            const rawD = Math.hypot(ball.pos.x - p.posVec.x, ball.pos.z - p.posVec.z);
+            const effD = (p === ball.intendedReceiver) ? (rawD - 0.36) : rawD;
+            if (rawD < 1.56 && effD < bestD) {
+              bestD = effD;
               picker = p;
             }
           }
@@ -6477,13 +7356,31 @@
               return;
             }
             clearOffsideState();
+            const incomingSpd = Math.hypot(ball.vel.x, ball.vel.z);
+            const isInterception = ball.lastTouchTeam && ball.lastTouchTeam !== picker.team && incomingSpd > 8.5;
+            if (isInterception) {
+              if (picker.team === 'blue') state.stats.cutsBlue++; else state.stats.cutsRed++;
+            }
+            // First-Touch Trap Error: hard incoming balls cause brief settle delay based on DRI
+            if (!picker.isGK && incomingSpd > 11.5) {
+              const driNorm = (picker.stats ? picker.stats.dri : 80) / 100;
+              const trapErr = Math.max(0, (incomingSpd - 11.5) * 0.016 * (1.28 - driNorm));
+              if (trapErr > 0.06) {
+                picker.settleUntil = performance.now() + Math.min(340, trapErr * 1000);
+              }
+            }
             ball.owner = picker;
+            picker.possessSince = performance.now();
             ball.intendedReceiver = null;
             ball.spinY = 0;
             ball.lastTouchTeam = picker.team;
             ball.lastTouchPlayer = picker;
             if (picker.team === 'blue' && !picker.isGK && !state.isTutorial) controlledPlayer = picker;
-            if (picker.isGK) picker.aiDecisionTimer = 0.55;
+            if (picker.team === 'red' && !picker.isGK && netState.role === 'host') redControlledPlayer = picker;
+            if (picker.isGK) {
+              picker.aiDecisionTimer = 0.55;
+              picker.manualDistTimer = picker.team === 'blue' && !state.watchAI ? 3.5 : 0;
+            }
           }
         }
 
@@ -6678,26 +7575,73 @@
         }
 
         if (state.touchVisible) {
-          const isOff = !!(controlledPlayer && ball.owner === controlledPlayer);
-          if (isOff !== lastTouchOffense) {
-            lastTouchOffense = isOff;
-            HUD_ELS.tPass.innerHTML = isOff ? '短传<br><small>蓄力</small>' : '抢断<br><small>逼抢</small>';
-            HUD_ELS.tThrough.innerHTML = isOff ? '直塞<br><small>穿透</small>' : '换人<br><small>切换</small>';
-            HUD_ELS.tShoot.innerHTML = isOff ? '射门<br><small>蓄力</small>' : '铲球<br><small>滑铲</small>';
+          let touchCtx = 'def';
+          if (state.mode === 'penalty') {
+            touchCtx = penaltyState.team === 'blue' ? 'pen_atk' : 'pen_gk';
+          } else if (state.mode === 'setpiece' && setPiece.team === 'blue') {
+            touchCtx = 'setpiece';
+          } else if (ball.owner && ball.owner.team === 'blue' && ball.owner.isGK) {
+            touchCtx = 'gk_hold';
+          } else if (controlledPlayer && ball.owner === controlledPlayer) {
+            touchCtx = 'off';
+          } else if (!ball.owner && ball.pos.y >= 1.05) {
+            touchCtx = 'aerial';
+          }
+          if (touchCtx !== lastTouchOffense) {
+            lastTouchOffense = touchCtx;
+            if (touchCtx === 'pen_atk') {
+              HUD_ELS.tPass.innerHTML = '勺子<br><small>挑射</small>';
+              HUD_ELS.tThrough.innerHTML = '瞄准<br><small>左摇杆</small>';
+              HUD_ELS.tShoot.innerHTML = '点球<br><small>按住蓄力</small>';
+            } else if (touchCtx === 'pen_gk') {
+              HUD_ELS.tPass.innerHTML = '扑左<br><small>预判</small>';
+              HUD_ELS.tThrough.innerHTML = '守中<br><small>预判</small>';
+              HUD_ELS.tShoot.innerHTML = '扑右<br><small>预判</small>';
+            } else if (touchCtx === 'setpiece') {
+              HUD_ELS.tPass.innerHTML = '战术<br><small>切换</small>';
+              HUD_ELS.tThrough.innerHTML = '瞄准<br><small>左摇杆</small>';
+              HUD_ELS.tShoot.innerHTML = '主罚<br><small>开球</small>';
+            } else if (touchCtx === 'gk_hold') {
+              HUD_ELS.tPass.innerHTML = '手抛<br><small>地滚球</small>';
+              HUD_ELS.tThrough.innerHTML = '长传<br><small>找前锋</small>';
+              HUD_ELS.tShoot.innerHTML = '解围<br><small>大脚</small>';
+            } else if (touchCtx === 'off') {
+              HUD_ELS.tPass.innerHTML = '传球<br><small>长按长传</small>';
+              HUD_ELS.tThrough.innerHTML = '直塞<br><small>上滑马赛</small>';
+              HUD_ELS.tShoot.innerHTML = '射门<br><small>长按蓄力</small>';
+            } else if (touchCtx === 'aerial') {
+              HUD_ELS.tPass.innerHTML = '争顶<br><small>摆渡</small>';
+              HUD_ELS.tThrough.innerHTML = '换人<br><small>切换</small>';
+              HUD_ELS.tShoot.innerHTML = '头球<br><small>攻门</small>';
+            } else {
+              HUD_ELS.tPass.innerHTML = '逼抢<br><small>按住紧逼</small>';
+              HUD_ELS.tThrough.innerHTML = '换人<br><small>切换</small>';
+              HUD_ELS.tShoot.innerHTML = '铲球<br><small>飞铲</small>';
+            }
           }
         }
 
-        if (controlledPlayer) {
-          HUD_ELS.staminaFill.style.width = `${Math.round(controlledPlayer.stamina)}%`;
+        const hudPlayer = (netState.role === 'guest' && netState.connected && redControlledPlayer) ? redControlledPlayer : controlledPlayer;
+        if (netState.connected && redControlledPlayer && !redControlledPlayer.sentOff) {
+          redActiveRing.visible = true;
+          redActiveRing.position.set(redControlledPlayer.posVec.x, 0.05, redControlledPlayer.posVec.z);
+          redActiveArrow.visible = true;
+          redActiveArrow.position.set(redControlledPlayer.posVec.x, 2.95 + Math.sin(timeNow * 0.008) * 0.14, redControlledPlayer.posVec.z);
+        } else {
+          redActiveRing.visible = false;
+          redActiveArrow.visible = false;
+        }
+        if (hudPlayer) {
+          HUD_ELS.staminaFill.style.width = `${Math.round(hudPlayer.stamina)}%`;
           HUD_ELS.powerFill.style.width = `${pct}%`;
-          if (controlledPlayer !== lastHudPlayer) {
-            lastHudPlayer = controlledPlayer;
-            HUD_ELS.pcName.textContent = `#${controlledPlayer.num} ${controlledPlayer.name}`;
-            HUD_ELS.pcCards.innerHTML = (controlledPlayer.yellowCards > 0 ? '<span class="card-pip y"></span>'.repeat(controlledPlayer.yellowCards) : '') + (controlledPlayer.sentOff ? '<span class="card-pip r"></span>' : '');
-            HUD_ELS.pcPos.textContent = controlledPlayer.pos;
-            HUD_ELS.pcOvr.textContent = controlledPlayer.ovr;
-            HUD_ELS.pcTalent.textContent = controlledPlayer.talent;
-            const st = controlledPlayer.stats;
+          if (hudPlayer !== lastHudPlayer) {
+            lastHudPlayer = hudPlayer;
+            HUD_ELS.pcName.textContent = `#${hudPlayer.num} ${hudPlayer.name}`;
+            HUD_ELS.pcCards.innerHTML = (hudPlayer.yellowCards > 0 ? '<span class="card-pip y"></span>'.repeat(hudPlayer.yellowCards) : '') + (hudPlayer.sentOff ? '<span class="card-pip r"></span>' : '');
+            HUD_ELS.pcPos.textContent = hudPlayer.pos;
+            HUD_ELS.pcOvr.textContent = hudPlayer.ovr;
+            HUD_ELS.pcTalent.textContent = hudPlayer.talent;
+            const st = hudPlayer.stats;
             const setStat = (el, val) => { el.textContent = val; el.classList.toggle('elite', val >= 88); };
             setStat(HUD_ELS.pac, st.pac);
             setStat(HUD_ELS.sho, st.sho);
@@ -7626,6 +8570,570 @@
         }, 120);
       }
 
+
+      // ==========================================
+      // OPTION A: WEBRTC P2P 1v1 ONLINE MULTIPLAYER (PeerJS + Manual SDP Fallback)
+      // ==========================================
+      const netState = {
+        role: 'none',        // 'none' | 'host' | 'guest'
+        connected: false,
+        roomCode: '',
+        peer: null,
+        conn: null,          // PeerJS DataConnection
+        pc: null,            // Native RTCPeerConnection (manual mode)
+        dc: null,            // Native RTCDataChannel (manual mode)
+        pingMs: 0,
+        lastSnapSent: 0,
+        lastInputSent: 0,
+        lastPingSent: 0,
+        peerScriptLoaded: false,
+        remoteInput: { mx: 0, mz: 0, sprint: false, pressing: false },
+        remoteSnap: null
+      };
+
+      function setNetStatus(msg, cls = '') {
+        const el = document.getElementById('net-status');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = 'net-status' + (cls ? ' ' + cls : '');
+      }
+
+      function updateNetPill() {
+        const pill = document.getElementById('net-pill');
+        const txt = document.getElementById('net-pill-text');
+        if (!pill || !txt) return;
+        if (netState.connected && netState.role !== 'none') {
+          pill.classList.add('active');
+          const roleLbl = netState.role === 'host' ? '房主(蓝)' : '客机(红)';
+          txt.textContent = `🌐 ${roleLbl} · ${netState.pingMs > 0 ? netState.pingMs + 'ms' : '直连中'}`;
+        } else {
+          pill.classList.remove('active');
+        }
+      }
+
+      function netSend(payload) {
+        if (!netState.connected) return;
+        try {
+          if (netState.conn && netState.conn.open) {
+            netState.conn.send(payload);
+          } else if (netState.dc && netState.dc.readyState === 'open') {
+            netState.dc.send(JSON.stringify(payload));
+          }
+        } catch (_) {}
+      }
+
+      function closeNetConnection(silent = false) {
+        try { if (netState.conn) netState.conn.close(); } catch (_) {}
+        try { if (netState.peer) netState.peer.destroy(); } catch (_) {}
+        try { if (netState.dc) netState.dc.close(); } catch (_) {}
+        try { if (netState.pc) netState.pc.close(); } catch (_) {}
+        const wasConnected = netState.connected;
+        netState.role = 'none';
+        netState.connected = false;
+        netState.conn = null;
+        netState.peer = null;
+        netState.dc = null;
+        netState.pc = null;
+        netState.remoteSnap = null;
+        redActiveRing.visible = false;
+        redActiveArrow.visible = false;
+        updateNetPill();
+        if (wasConnected && !silent) {
+          showToast('🔌 联机已断开，已切回单机模式', 2200);
+        }
+      }
+
+      function loadPeerJSScript() {
+        if (window.Peer) return Promise.resolve(true);
+        if (netState.peerScriptLoaded) return Promise.resolve(!!window.Peer);
+        return new Promise((resolve) => {
+          const s = document.createElement('script');
+          s.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+          s.async = true;
+          const timer = setTimeout(() => resolve(false), 6000);
+          s.onload = () => { clearTimeout(timer); netState.peerScriptLoaded = true; resolve(!!window.Peer); };
+          s.onerror = () => { clearTimeout(timer); resolve(false); };
+          document.head.appendChild(s);
+        });
+      }
+
+      function onNetChannelReady(role) {
+        netState.role = role;
+        netState.connected = true;
+        updateNetPill();
+        setNetStatus(`✅ 联机成功！（${role === 'host' ? '房主 · 25届2班' : '客机 · 红魔联'}）即将开球...`, 'ok');
+        document.getElementById('online-overlay').classList.add('hidden');
+        state.watchAI = false;
+        syncWatchAIUI();
+        if (role === 'host') {
+          startMatch();
+          redControlledPlayer = players.find(p => p.team === 'red' && p.pos === 'ST' && !p.sentOff) || players.find(p => p.team === 'red' && !p.isGK);
+          netSend({ type: 'start', dur: state.matchDurationSec });
+          showToast('🌐 好友已加入！1v1 联机比赛开始（你控制 25届2班）', 2600);
+        } else {
+          // Guest enters live client-rendered match awaiting host snapshots
+          sfx.init();
+          state.isTutorial = false;
+          state.mode = 'playing';
+          state.elapsedSec = 0;
+          state.scoreBlue = 0;
+          state.scoreRed = 0;
+          document.getElementById('score-blue').textContent = '0';
+          document.getElementById('score-red').textContent = '0';
+          document.getElementById('start-overlay').classList.add('hidden');
+          document.getElementById('pause-overlay').classList.add('hidden');
+          document.getElementById('fulltime-overlay').classList.add('hidden');
+          document.getElementById('hud').style.display = 'block';
+          resetPositions('blue');
+          redControlledPlayer = players.find(p => p.team === 'red' && p.pos === 'ST') || players.find(p => p.team === 'red' && !p.isGK);
+          sfx.playWhistle('kickoff');
+          showToast('🌐 已连接房主！你控制 红魔联（向右→左进攻）', 2600);
+        }
+      }
+
+      function handleNetMessage(raw) {
+        const msg = typeof raw === 'string' ? (() => { try { return JSON.parse(raw); } catch (_) { return null; } })() : raw;
+        if (!msg || !msg.type) return;
+
+        if (msg.type === 'ping') {
+          netSend({ type: 'pong', ts: msg.ts });
+          return;
+        }
+        if (msg.type === 'pong') {
+          netState.pingMs = Math.max(1, Math.round(performance.now() - msg.ts));
+          updateNetPill();
+          return;
+        }
+
+        if (netState.role === 'host') {
+          if (msg.type === 'input') {
+            netState.remoteInput.mx = msg.mx || 0;
+            netState.remoteInput.mz = msg.mz || 0;
+            netState.remoteInput.sprint = !!msg.sp;
+            netState.remoteInput.pressing = !!msg.pr;
+          } else if (msg.type === 'act') {
+            executeRemoteGuestAction(msg.act, msg.val || 0.55);
+          }
+        } else if (netState.role === 'guest') {
+          if (msg.type === 'start') {
+            state.matchDurationSec = msg.dur || 180;
+            state.mode = 'playing';
+            document.getElementById('fulltime-overlay').classList.add('hidden');
+          } else if (msg.type === 'snap') {
+            netState.remoteSnap = msg;
+            state.elapsedSec = msg.t;
+            if (msg.sb !== state.scoreBlue || msg.sr !== state.scoreRed) {
+              if (msg.sb > state.scoreBlue) triggerNetRipple(1, new THREE.Vector3(HALF_W + GOAL_D, 1.4, ball.pos.z), 0.9);
+              if (msg.sr > state.scoreRed) triggerNetRipple(-1, new THREE.Vector3(-HALF_W - GOAL_D, 1.4, ball.pos.z), 0.9);
+              state.scoreBlue = msg.sb;
+              state.scoreRed = msg.sr;
+              document.getElementById('score-blue').textContent = state.scoreBlue;
+              document.getElementById('score-red').textContent = state.scoreRed;
+              updateJumbotron(state.scoreBlue, state.scoreRed);
+            }
+            if (msg.m === 'fulltime' && state.mode !== 'fulltime') {
+              endMatch();
+            } else if (msg.m && msg.m !== 'menu') {
+              state.mode = msg.m;
+            }
+            if (typeof msg.cp === 'number' && players[msg.cp]) controlledPlayer = players[msg.cp];
+            if (typeof msg.rcp === 'number' && players[msg.rcp]) redControlledPlayer = players[msg.rcp];
+          } else if (msg.type === 'toast') {
+            showToast(msg.text, 1500);
+          } else if (msg.type === 'sfx') {
+            if (msg.k === 'goal') { sfx.playWhistle('short'); sfx.playGoalCheer(); }
+            else if (msg.k === 'whistle') sfx.playWhistle('short');
+          }
+        }
+      }
+
+      // Host executes Guest's Red team action packets
+      function executeRemoteGuestAction(act, val) {
+        if (netState.role !== 'host') return;
+        if (state.mode === 'setpiece' && setPiece.team === 'red') {
+          if (act === 'pass' || act === 'shoot') executeSetPiece();
+          return;
+        }
+        if (state.mode === 'penalty' && penaltyState.team === 'red' && penaltyState.phase === 'aim') {
+          if (act === 'shoot') triggerPenaltyShot(false);
+          else if (act === 'chip') triggerPenaltyShot(true);
+          return;
+        }
+        if (state.mode !== 'playing') return;
+        if (ball.owner && ball.owner.team === 'red' && ball.owner.isGK) {
+          executePass(ball.owner, act === 'pass' ? 'ground' : 'lob', 0.78);
+          return;
+        }
+        const rp = redControlledPlayer;
+        if (!rp || rp.sentOff) return;
+        const hasBall = ball.owner === rp;
+        if (act === 'switch') {
+          const next = getClosestPlayer('red', interceptPoint(0.25), true, rp);
+          if (next) redControlledPlayer = next;
+        } else if (act === 'pass') {
+          if (hasBall) executePass(rp, 'ground', val);
+          else executeTackle(rp, false);
+        } else if (act === 'through') {
+          if (hasBall) executePass(rp, 'through', 0.72);
+          else {
+            const next = getClosestPlayer('red', interceptPoint(0.25), true, rp);
+            if (next) redControlledPlayer = next;
+          }
+        } else if (act === 'lob') {
+          if (hasBall) executePass(rp, 'lob', val);
+          else executeTackle(rp, true);
+        } else if (act === 'shoot' || act === 'chip' || act === 'curl') {
+          if (hasBall) executeShot(rp, val, act === 'shoot' ? 'power' : act);
+          else if (!ball.owner && ball.pos.y >= 1.05) executeHeaderDuel(rp, true);
+          else executeTackle(rp, true);
+        } else if (act === 'slide') {
+          executeTackle(rp, true);
+        } else if (act === 'header') {
+          executeHeaderDuel(rp, true);
+        } else if (act === 'roulette') {
+          startRoulette(rp);
+        } else if (act === 'taunt') {
+          executeTaunt(rp);
+        } else if (act === 'elbow') {
+          executeDangerousElbow(rp);
+        }
+      }
+
+      // Host updates Guest-controlled Red player using Guest's live directional input
+      function updateRemoteRedPlayer(p, dt) {
+        if (p.rouletteCooldown > 0) p.rouletteCooldown = Math.max(0, p.rouletteCooldown - dt);
+        if (p.stunTimer > 0) {
+          p.vel.multiplyScalar(0.85);
+          p.posVec.addScaledVector(p.vel, dt);
+          return;
+        }
+        if (p.rouletteTimer > 0) {
+          p.rouletteTimer = Math.max(0, p.rouletteTimer - dt);
+          const prog = 1 - p.rouletteTimer / 0.48;
+          const fwdX = Math.sin(p.rouletteBaseFacing);
+          const fwdZ = Math.cos(p.rouletteBaseFacing);
+          const sideX = Math.cos(p.rouletteBaseFacing) * p.rouletteDir;
+          const sideZ = -Math.sin(p.rouletteBaseFacing) * p.rouletteDir;
+          p.vel.x = fwdX * p.speed * 1.18 + sideX * Math.sin(prog * Math.PI) * 3.8;
+          p.vel.z = fwdZ * p.speed * 1.18 + sideZ * Math.sin(prog * Math.PI) * 3.8;
+          p.posVec.x += p.vel.x * dt;
+          p.posVec.z += p.vel.z * dt;
+          p.facing = p.rouletteBaseFacing + p.rouletteDir * prog * Math.PI * 2;
+          return;
+        }
+        let mx = netState.remoteInput.mx;
+        let mz = netState.remoteInput.mz;
+        const len = Math.hypot(mx, mz);
+        if (len > 1) { mx /= len; mz /= len; }
+        const driNorm = (p.stats ? p.stats.dri : 80) / 100;
+        const phyNorm = (p.stats ? p.stats.phy : 80) / 100;
+        const wantSprint = netState.remoteInput.sprint && len > 0.15 && p.stamina > 6;
+        if (wantSprint) p.stamina = Math.max(0, p.stamina - (30 - phyNorm * 10) * dt);
+        else p.stamina = Math.min(100, p.stamina + (11 + phyNorm * 6) * dt);
+
+        const hasBall = ball.owner === p;
+        const nowMs = performance.now();
+        let maxSpeed = p.speed * (wantSprint ? (1.24 + (p.stats.pac / 100) * 0.14) : 1.0);
+        if (hasBall) maxSpeed *= (0.84 + driNorm * 0.13);
+        if (nowMs < p.settleUntil) maxSpeed *= 0.62;
+        if (nowMs < p.lostUntil) maxSpeed *= 0.68;
+
+        let targetVx = mx * maxSpeed;
+        let targetVz = mz * maxSpeed;
+        if (!hasBall && netState.remoteInput.pressing && (!ball.owner || ball.owner.team !== p.team)) {
+          const pt = ball.owner ? ball.owner.posVec : ball.pos;
+          const px = pt.x - p.posVec.x, pz = pt.z - p.posVec.z;
+          const pd = Math.hypot(px, pz);
+          if (pd > 0.25) { targetVx = (px / pd) * maxSpeed * 0.96; targetVz = (pz / pd) * maxSpeed * 0.96; }
+          if (ball.owner && ball.owner.team !== p.team && pd < 1.85 && p.tackleCooldown <= 0) executeTackle(p, false);
+        }
+
+        const accel = Math.min(1, dt * (8.5 + driNorm * 5.5));
+        p.vel.x += (targetVx - p.vel.x) * accel;
+        p.vel.z += (targetVz - p.vel.z) * accel;
+        p.posVec.x += p.vel.x * dt;
+        p.posVec.z += p.vel.z * dt;
+        if (len > 0.12) p.facing += angleDiff(Math.atan2(mx, mz), p.facing) * Math.min(1, dt * (11 + driNorm * 9));
+        else if (Math.hypot(p.vel.x, p.vel.z) > 0.5) p.facing += angleDiff(Math.atan2(p.vel.x, p.vel.z), p.facing) * Math.min(1, dt * 12);
+      }
+
+      function autoSwitchRedOnline() {
+        if (netState.role !== 'host') return;
+        if (ball.owner && ball.owner.team === 'red' && !ball.owner.isGK) {
+          redControlledPlayer = ball.owner;
+          return;
+        }
+        const closest = getClosestPlayer('red', interceptPoint(0.24), true);
+        if (!closest) return;
+        if (!redControlledPlayer || redControlledPlayer.sentOff) {
+          redControlledPlayer = closest;
+        } else if (closest.posVec.distanceTo(ball.pos) + 3.2 < redControlledPlayer.posVec.distanceTo(ball.pos)) {
+          redControlledPlayer = closest;
+        }
+      }
+
+      function broadcastHostSnapshot(timeNow) {
+        if (netState.role !== 'host' || !netState.connected) return;
+        if (timeNow - netState.lastPingSent > 1800) {
+          netState.lastPingSent = timeNow;
+          netSend({ type: 'ping', ts: timeNow });
+        }
+        if (timeNow - netState.lastSnapSent < 38) return; // ~26Hz
+        netState.lastSnapSent = timeNow;
+        const r = n => Math.round(n * 100) / 100;
+        const pArr = players.map(p => [
+          r(p.posVec.x), r(p.posVec.z), r(p.facing), r(p.vel.x), r(p.vel.z),
+          Math.round(p.stamina), p.sentOff ? 1 : 0, p.diveTimer > 0 ? 1 : 0, p.slideTimer > 0 ? 1 : 0, p.jumpTimer > 0 ? 1 : 0
+        ]);
+        netSend({
+          type: 'snap',
+          t: r(state.elapsedSec),
+          m: state.mode,
+          sb: state.scoreBlue,
+          sr: state.scoreRed,
+          b: [r(ball.pos.x), r(ball.pos.y), r(ball.pos.z), r(ball.vel.x), r(ball.vel.y), r(ball.vel.z)],
+          cp: players.indexOf(controlledPlayer),
+          rcp: players.indexOf(redControlledPlayer),
+          ref: [r(referee.posVec.x), r(referee.posVec.z), r(referee.facing)],
+          p: pArr
+        });
+      }
+
+      function sendGuestInputFrame(timeNow) {
+        if (netState.role !== 'guest' || !netState.connected) return;
+        if (timeNow - netState.lastPingSent > 1800) {
+          netState.lastPingSent = timeNow;
+          netSend({ type: 'ping', ts: timeNow });
+        }
+        if (timeNow - netState.lastInputSent < 32) return; // ~30Hz
+        netState.lastInputSent = timeNow;
+        let mx = 0, mz = 0;
+        if (keys['KeyW'] || keys['ArrowUp']) mz -= 1;
+        if (keys['KeyS'] || keys['ArrowDown']) mz += 1;
+        if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
+        if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
+        if (Math.hypot(input.gpX, input.gpZ) > 0.12) { mx = input.gpX; mz = input.gpZ; }
+        else if (Math.hypot(input.joyX, input.joyZ) > 0.12) { mx = input.joyX; mz = input.joyZ; }
+        const sp = !!(keys['ShiftLeft'] || keys['ShiftRight'] || input.touchSprint || input.joyAutoSprint || input.gpSprint);
+        const pr = !!(input.pressing || keys['KeyJ'] || keys['KeyZ']);
+        netSend({ type: 'input', mx: Math.round(mx * 100) / 100, mz: Math.round(mz * 100) / 100, sp, pr });
+      }
+
+      function updateGuestInterpolation(dt) {
+        const snap = netState.remoteSnap;
+        if (!snap) return;
+        const lerpAlpha = Math.min(1, dt * 18);
+        if (snap.b) {
+          ball.pos.x += (snap.b[0] - ball.pos.x) * lerpAlpha;
+          ball.pos.y += (snap.b[1] - ball.pos.y) * lerpAlpha;
+          ball.pos.z += (snap.b[2] - ball.pos.z) * lerpAlpha;
+          ball.vel.set(snap.b[3], snap.b[4], snap.b[5]);
+          ball.mesh.position.copy(ball.pos);
+          ball.shadow.position.set(ball.pos.x, 0.03, ball.pos.z);
+          const sScale = Math.max(0.42, 1.0 - ball.pos.y * 0.055);
+          ball.shadow.scale.set(sScale, sScale, 1);
+          const rollSpeed = Math.hypot(ball.vel.x, ball.vel.z);
+          if (rollSpeed > 0.05) {
+            ball.mesh.rotation.z -= (ball.vel.x * dt) / BALL_R;
+            ball.mesh.rotation.x += (ball.vel.z * dt) / BALL_R;
+          }
+        }
+        if (snap.p) {
+          for (let i = 0; i < players.length && i < snap.p.length; i++) {
+            const p = players[i];
+            const d = snap.p[i];
+            p.posVec.x += (d[0] - p.posVec.x) * lerpAlpha;
+            p.posVec.z += (d[1] - p.posVec.z) * lerpAlpha;
+            p.facing += angleDiff(d[2], p.facing) * lerpAlpha;
+            p.vel.set(d[3], 0, d[4]);
+            p.stamina = d[5];
+            p.sentOff = !!d[6];
+            p.group.visible = !p.sentOff;
+            if (d[7] && p.diveTimer <= 0) { p.diveTimer = 0.35; p.diveDuration = 0.62; p.diveHeight = 0.7; p.diveSide = 1; }
+            if (d[8] && p.slideTimer <= 0) p.slideTimer = 0.35;
+            if (d[9] && p.jumpTimer <= 0) p.jumpTimer = 0.35;
+          }
+        }
+        if (snap.ref && referee.group) {
+          referee.posVec.x += (snap.ref[0] - referee.posVec.x) * lerpAlpha;
+          referee.posVec.z += (snap.ref[1] - referee.posVec.z) * lerpAlpha;
+          referee.facing += angleDiff(snap.ref[2], referee.facing) * lerpAlpha;
+          referee.group.position.set(referee.posVec.x, 0, referee.posVec.z);
+          referee.group.rotation.y = referee.facing;
+        }
+        animatePlayers(dt);
+        updateBallTrail(dt);
+      }
+
+      // Wire Online Modal UI (PeerJS + Manual WebRTC SDP)
+      (function initOnlineMultiplayerUI() {
+        const overlay = document.getElementById('online-overlay');
+        document.getElementById('btn-open-online').addEventListener('click', () => {
+          sfx.init();
+          overlay.classList.remove('hidden');
+          setNetStatus('请选择「创建房间」或输入好友房间号加入');
+        });
+        document.getElementById('btn-close-online').addEventListener('click', () => {
+          if (!netState.connected) closeNetConnection(true);
+          overlay.classList.add('hidden');
+        });
+
+        document.querySelectorAll('#online-tabs .online-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            const target = tab.dataset.tab;
+            document.querySelectorAll('#online-tabs .online-tab').forEach(t => t.classList.toggle('active', t === tab));
+            document.getElementById('pane-peer').classList.toggle('active', target === 'peer');
+            document.getElementById('pane-manual').classList.toggle('active', target === 'manual');
+          });
+        });
+
+        // PeerJS Host
+        document.getElementById('btn-net-host').addEventListener('click', async () => {
+          closeNetConnection(true);
+          setNetStatus('正在连接信令服务，请稍候...');
+          const ok = await loadPeerJSScript();
+          if (!ok || !window.Peer) {
+            setNetStatus('⚠️ 无法加载 PeerJS 信令，请切换到上方「免服务器手动码」模式！', 'err');
+            return;
+          }
+          const code = 'FC' + String(1000 + Math.floor(Math.random() * 9000));
+          const peerId = 'fc3d-soccer-' + code.toLowerCase();
+          netState.roomCode = code;
+          try {
+            const peer = new window.Peer(peerId);
+            netState.peer = peer;
+            peer.on('open', () => {
+              document.getElementById('net-room-code').textContent = code;
+              document.getElementById('net-room-display').style.display = 'flex';
+              setNetStatus(`✅ 房间已创建！把房间号 ${code} 发给好友加入...`, 'ok');
+            });
+            peer.on('connection', (conn) => {
+              netState.conn = conn;
+              conn.on('open', () => onNetChannelReady('host'));
+              conn.on('data', handleNetMessage);
+              conn.on('close', () => closeNetConnection(false));
+            });
+            peer.on('error', (err) => {
+              setNetStatus(`⚠️ 信令连接失败 (${err.type || 'network'})，可改用「免服务器手动码」直连！`, 'err');
+            });
+          } catch (e) {
+            setNetStatus('⚠️ 创建房间异常，请切换到「免服务器手动码」模式', 'err');
+          }
+        });
+
+        document.getElementById('btn-net-copy-code').addEventListener('click', () => {
+          if (navigator.clipboard && netState.roomCode) {
+            navigator.clipboard.writeText(netState.roomCode).then(() => showToast(`📋 已复制房间号：${netState.roomCode}`, 1400)).catch(() => {});
+          }
+        });
+
+        // PeerJS Guest
+        document.getElementById('btn-net-join').addEventListener('click', async () => {
+          const raw = (document.getElementById('net-join-input').value || '').trim().toUpperCase();
+          if (!raw) { setNetStatus('请输入好友的房间号！', 'err'); return; }
+          closeNetConnection(true);
+          setNetStatus(`正在连接房间 ${raw}...`);
+          const ok = await loadPeerJSScript();
+          if (!ok || !window.Peer) {
+            setNetStatus('⚠️ 无法加载 PeerJS 信令，请切换到上方「免服务器手动码」模式！', 'err');
+            return;
+          }
+          const targetId = 'fc3d-soccer-' + raw.toLowerCase();
+          try {
+            const peer = new window.Peer();
+            netState.peer = peer;
+            peer.on('open', () => {
+              const conn = peer.connect(targetId, { reliable: true });
+              netState.conn = conn;
+              conn.on('open', () => onNetChannelReady('guest'));
+              conn.on('data', handleNetMessage);
+              conn.on('close', () => closeNetConnection(false));
+              conn.on('error', () => setNetStatus('⚠️ 无法连上该房间，请确认房主在线或改用手动码', 'err'));
+            });
+            peer.on('error', (err) => {
+              setNetStatus(`⚠️ 加入失败 (${err.type || 'network'})，可改用「免服务器手动码」直连`, 'err');
+            });
+          } catch (_) {
+            setNetStatus('⚠️ 加入房间异常，请尝试手动连接码模式', 'err');
+          }
+        });
+
+        // Zero-Server Native WebRTC Manual Offer / Answer
+        const rtcCfg = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] };
+        const waitIceComplete = (pc) => new Promise(res => {
+          if (pc.iceGatheringState === 'complete') return res();
+          const check = () => { if (pc.iceGatheringState === 'complete') { pc.removeEventListener('icegatheringstatechange', check); res(); } };
+          pc.addEventListener('icegatheringstatechange', check);
+          setTimeout(res, 2200);
+        });
+
+        document.getElementById('btn-sdp-offer').addEventListener('click', async () => {
+          closeNetConnection(true);
+          setNetStatus('正在生成原生 WebRTC 邀请码...');
+          try {
+            const pc = new RTCPeerConnection(rtcCfg);
+            netState.pc = pc;
+            const dc = pc.createDataChannel('fc3d', { ordered: true });
+            netState.dc = dc;
+            dc.onopen = () => onNetChannelReady('host');
+            dc.onmessage = (ev) => handleNetMessage(ev.data);
+            dc.onclose = () => closeNetConnection(false);
+            const offer = await pc.createOffer();
+            await pc.setLocalDescription(offer);
+            await waitIceComplete(pc);
+            document.getElementById('sdp-local').value = btoa(unescape(encodeURIComponent(JSON.stringify(pc.localDescription))));
+            setNetStatus('✅ 邀请码已生成！点击「复制我的码」发给好友，再粘贴好友回传的应答码', 'ok');
+          } catch (_) {
+            setNetStatus('⚠️ 当前浏览器环境不支持原生 WebRTC', 'err');
+          }
+        });
+
+        document.getElementById('btn-sdp-copy-local').addEventListener('click', () => {
+          const val = document.getElementById('sdp-local').value.trim();
+          if (val && navigator.clipboard) {
+            navigator.clipboard.writeText(val).then(() => showToast('📋 已复制连接码！快发给好友吧', 1500)).catch(() => {});
+          }
+        });
+
+        document.getElementById('btn-sdp-answer').addEventListener('click', async () => {
+          const remoteStr = document.getElementById('sdp-remote').value.trim();
+          if (!remoteStr) { setNetStatus('请先粘贴房主发来的邀请码！', 'err'); return; }
+          closeNetConnection(true);
+          setNetStatus('正在解析邀请码并生成应答码...');
+          try {
+            const offerObj = JSON.parse(decodeURIComponent(escape(atob(remoteStr))));
+            const pc = new RTCPeerConnection(rtcCfg);
+            netState.pc = pc;
+            pc.ondatachannel = (ev) => {
+              netState.dc = ev.channel;
+              ev.channel.onopen = () => onNetChannelReady('guest');
+              ev.channel.onmessage = (m) => handleNetMessage(m.data);
+              ev.channel.onclose = () => closeNetConnection(false);
+            };
+            await pc.setRemoteDescription(offerObj);
+            const ans = await pc.createAnswer();
+            await pc.setLocalDescription(ans);
+            await waitIceComplete(pc);
+            document.getElementById('sdp-local').value = btoa(unescape(encodeURIComponent(JSON.stringify(pc.localDescription))));
+            setNetStatus('✅ 应答码已生成！点击「复制我的码」回传给房主即可开踢！', 'ok');
+          } catch (_) {
+            setNetStatus('⚠️ 邀请码格式无效，请确认完整复制', 'err');
+          }
+        });
+
+        document.getElementById('btn-sdp-finish').addEventListener('click', async () => {
+          const remoteStr = document.getElementById('sdp-remote').value.trim();
+          if (!remoteStr || !netState.pc) { setNetStatus('请先生成邀请码并粘贴好友发回的应答码！', 'err'); return; }
+          try {
+            const ansObj = JSON.parse(decodeURIComponent(escape(atob(remoteStr))));
+            await netState.pc.setRemoteDescription(ansObj);
+            setNetStatus('正在建立 P2P 直连通道...');
+          } catch (_) {
+            setNetStatus('⚠️ 应答码格式无效，请确认完整复制', 'err');
+          }
+        });
+      })();
+
       // MATCH LIFECYCLE
       // ==========================================
       function startMatch() {
@@ -7649,11 +9157,15 @@
           sotBlue: 0, sotRed: 0,
           passBlue: 0, passRed: 0,
           tackleBlue: 0, tackleRed: 0,
+          savesBlue: 0, savesRed: 0,
+          blocksBlue: 0, blocksRed: 0,
+          cutsBlue: 0, cutsRed: 0,
           offsideBlue: 0, offsideRed: 0,
           foulsBlue: 0, foulsRed: 0,
           yellowBlue: 0, yellowRed: 0,
           redBlue: 0, redRed: 0
         };
+        resetBenchReserves();
         players.forEach(p => {
           p.yellowCards = 0;
           p.sentOff = false;
@@ -7702,6 +9214,12 @@
         document.getElementById('st-pass-r').textContent = state.stats.passRed;
         document.getElementById('st-tackle-b').textContent = state.stats.tackleBlue;
         document.getElementById('st-tackle-r').textContent = state.stats.tackleRed;
+        document.getElementById('st-saves-b').textContent = state.stats.savesBlue;
+        document.getElementById('st-saves-r').textContent = state.stats.savesRed;
+        document.getElementById('st-blocks-b').textContent = state.stats.blocksBlue;
+        document.getElementById('st-blocks-r').textContent = state.stats.blocksRed;
+        document.getElementById('st-cuts-b').textContent = state.stats.cutsBlue;
+        document.getElementById('st-cuts-r').textContent = state.stats.cutsRed;
         document.getElementById('st-offside-b').textContent = state.stats.offsideBlue;
         document.getElementById('st-offside-r').textContent = state.stats.offsideRed;
         document.getElementById('st-fouls-b').textContent = state.stats.foulsBlue;
@@ -7717,6 +9235,7 @@
         if (state.mode === 'playing' || state.mode === 'setpiece') {
           modeBeforePause = state.mode;
           state.mode = 'paused';
+          renderBench();
           document.getElementById('pause-overlay').classList.remove('hidden');
         } else if (state.mode === 'paused') {
           state.mode = modeBeforePause;
@@ -7745,6 +9264,16 @@
       }
 
       function handleThroughPress() {
+        if (netState.role === 'guest' && netState.connected) {
+          netSend({ type: 'act', act: 'through', val: 0.72 });
+          return;
+        }
+        if (state.mode === 'playing' && ball.owner && ball.owner.team === 'blue' && ball.owner.isGK && !state.watchAI) {
+          executePass(ball.owner, 'lob', 0.82);
+          ball.owner.manualDistTimer = 0;
+          showToast('🧤 门将长传反击！', 1100);
+          return;
+        }
         if (state.mode !== 'playing' || !controlledPlayer) return;
         if (ball.owner === controlledPlayer) executePass(controlledPlayer, 'through', 0.72);
         else switchPlayerManual();
@@ -7752,8 +9281,29 @@
 
       function beginCharge(mode) {
         if (state.watchAI) return;
+        if (netState.role === 'guest' && netState.connected) {
+          if (mode === 'ground') input.pressing = true;
+          netSend({ type: 'act', act: mode === 'ground' ? 'pass' : (mode === 'lob' ? 'lob' : (mode === 'power' ? 'shoot' : mode)), val: 0.62 });
+          return;
+        }
         if (state.mode === 'setpiece' && setPiece.team === 'blue') {
           executeSetPiece();
+          return;
+        }
+        // Manual GK Distribution when Blue GK holds the ball
+        if (state.mode === 'playing' && ball.owner && ball.owner.team === 'blue' && ball.owner.isGK) {
+          const gk = ball.owner;
+          if (mode === 'ground') {
+            executePass(gk, 'ground', 0.62);
+            showToast('🧤 门将手抛地滚球发动快攻！', 1100);
+          } else if (mode === 'lob') {
+            executePass(gk, 'lob', 0.85);
+            showToast('🧤 门将精准长传找前锋！', 1100);
+          } else {
+            executePass(gk, 'lob', 1.0);
+            showToast('🧤 门将大脚开球解围！', 1100);
+          }
+          gk.manualDistTimer = 0;
           return;
         }
         if (state.mode !== 'playing' || !controlledPlayer) return;
@@ -7766,6 +9316,7 @@
         } else if (!ball.owner && ball.pos.y >= 1.1 && executeHeaderDuel(controlledPlayer, mode === 'power')) {
           return;
         } else if (mode === 'ground') {
+          input.pressing = true;
           executeTackle(controlledPlayer, false);
         } else if (mode === 'power') {
           executeTackle(controlledPlayer, true);
@@ -7773,6 +9324,7 @@
       }
 
       function releaseCharge(expectedMode) {
+        if (expectedMode === 'ground') input.pressing = false;
         if (state.mode !== 'playing' || !controlledPlayer || state.watchAI) return;
         if (input.chargeMode === expectedMode) {
           if (ball.owner === controlledPlayer) {
@@ -7864,10 +9416,26 @@
         else if (e.code === 'KeyK' || e.code === 'KeyX' || e.code === 'Space') beginCharge('power');
         else if (e.code === 'KeyI') beginCharge('chip');
         else if (e.code === 'KeyO') beginCharge('curl');
-        else if (e.code === 'KeyF') executeTackle(controlledPlayer, true);
-        else if (e.code === 'KeyH') executeHeaderDuel(controlledPlayer, true);
-        else if (e.code === 'KeyT') executeTaunt(controlledPlayer);
-        else if (e.code === 'KeyE') executeDangerousElbow(controlledPlayer);
+        else if (e.code === 'KeyR') {
+          if (netState.role === 'guest' && netState.connected) netSend({ type: 'act', act: 'roulette' });
+          else startRoulette(controlledPlayer);
+        }
+        else if (e.code === 'KeyF') {
+          if (netState.role === 'guest' && netState.connected) netSend({ type: 'act', act: 'slide' });
+          else executeTackle(controlledPlayer, true);
+        }
+        else if (e.code === 'KeyH') {
+          if (netState.role === 'guest' && netState.connected) netSend({ type: 'act', act: 'header' });
+          else executeHeaderDuel(controlledPlayer, true);
+        }
+        else if (e.code === 'KeyT') {
+          if (netState.role === 'guest' && netState.connected) netSend({ type: 'act', act: 'taunt' });
+          else executeTaunt(controlledPlayer);
+        }
+        else if (e.code === 'KeyE') {
+          if (netState.role === 'guest' && netState.connected) netSend({ type: 'act', act: 'elbow' });
+          else executeDangerousElbow(controlledPlayer);
+        }
         else if (e.code === 'KeyG' && !state.isTutorial) cycleBlueTacticStyle();
         else if (e.code === 'Digit1' && !state.isTutorial) triggerBlueTacticPlay('overlap');
         else if (e.code === 'Digit2' && !state.isTutorial) triggerBlueTacticPlay('onetwo');
@@ -7875,7 +9443,8 @@
         else if (e.code === 'Digit4' && !state.isTutorial) triggerBlueTacticPlay('allout');
         else if (e.code === 'KeyQ' || e.code === 'Tab') {
           e.preventDefault();
-          switchPlayerManual();
+          if (netState.role === 'guest' && netState.connected) netSend({ type: 'act', act: 'switch' });
+          else switchPlayerManual();
         }
       });
 
@@ -7900,6 +9469,7 @@
         input.chargeVal = 0;
         input.touchSprint = false;
         input.joyAutoSprint = false;
+        input.pressing = false;
         input.joyX = 0;
         input.joyZ = 0;
       });
@@ -8009,6 +9579,7 @@
         document.getElementById('fulltime-overlay').classList.add('hidden');
         document.getElementById('goal-banner').classList.remove('visible');
         document.getElementById('start-overlay').classList.remove('hidden');
+        closeNetConnection(true);
         activeRing.visible = false;
         activeArrow.visible = false;
         passTargetRing.visible = false;
@@ -8097,7 +9668,7 @@
         joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
         input.joyX = dx / maxR;
         input.joyZ = dy / maxR;
-        input.joyAutoSprint = (d / maxR) > 0.91;
+        input.joyAutoSprint = (d / maxR) > 0.84;
         joyZone.classList.toggle('sprinting', input.joyAutoSprint);
       };
 
@@ -8147,15 +9718,94 @@
         });
       };
 
-      bindTouchBtn('t-pass', () => beginCharge('ground'), () => releaseCharge('ground'));
-      bindTouchBtn('t-through', handleThroughPress);
-      bindTouchBtn('t-lob', () => beginCharge('lob'), () => releaseCharge('lob'));
-      bindTouchBtn('t-shoot', () => beginCharge('power'), () => releaseCharge('power'));
-      bindTouchBtn('t-chip', () => beginCharge('chip'), () => releaseCharge('chip'));
-      bindTouchBtn('t-curl', () => beginCharge('curl'), () => releaseCharge('curl'));
-      bindTouchBtn('t-taunt', () => { if (controlledPlayer) executeTaunt(controlledPlayer); });
-      bindTouchBtn('t-header', () => { if (controlledPlayer) executeHeaderDuel(controlledPlayer, true); });
-      bindTouchBtn('t-sprint', () => { input.touchSprint = true; }, () => { input.touchSprint = false; });
+      // Streamlined 3-button context-aware mobile bindings (+ swipe on t-through for Marseille Roulette)
+      let passPressAt = 0;
+      bindTouchBtn(
+        't-pass',
+        () => {
+          passPressAt = performance.now();
+          if (state.mode === 'penalty') {
+            if (penaltyState.team === 'blue' && penaltyState.phase === 'aim') triggerPenaltyShot(true);
+            else if (penaltyState.team === 'red' && penaltyState.phase === 'aim') { penaltyState.gkDiveDir = 1; penaltyState.gkLocked = true; renderPenaltyUI(); }
+            return;
+          }
+          if (state.mode === 'setpiece' && setPiece.team === 'blue') {
+            const nextTac = (setPiece.tactic + 1) % Math.max(1, setPiece.options.length);
+            selectSetPieceTactic(nextTac);
+            return;
+          }
+          beginCharge('ground');
+        },
+        () => {
+          if (state.mode === 'penalty' || state.mode === 'setpiece') return;
+          const heldMs = performance.now() - passPressAt;
+          if (controlledPlayer && ball.owner === controlledPlayer && input.chargeMode === 'ground' && heldMs > 460) {
+            // Long-press Pass seamlessly launches a lofted lob pass!
+            input.chargeMode = 'lob';
+            releaseCharge('lob');
+          } else {
+            releaseCharge('ground');
+          }
+        }
+      );
+
+      // t-through: Tap = Through/Switch/Center-GK, Swipe up/side = Marseille Roulette!
+      (function bindThroughWithRouletteSwipe() {
+        const el = document.getElementById('t-through');
+        let startX = 0, startY = 0, swiped = false;
+        el.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          sfx.init();
+          el.classList.add('pressed');
+          startX = e.clientX;
+          startY = e.clientY;
+          swiped = false;
+        });
+        el.addEventListener('pointermove', (e) => {
+          if (!el.classList.contains('pressed') || swiped) return;
+          const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
+          if (dist > 26 && state.mode === 'playing' && controlledPlayer && ball.owner === controlledPlayer) {
+            swiped = true;
+            startRoulette(controlledPlayer);
+          }
+        });
+        const end = (e) => {
+          e.preventDefault();
+          if (!el.classList.contains('pressed')) return;
+          el.classList.remove('pressed');
+          if (swiped) return;
+          if (state.mode === 'penalty' && penaltyState.team === 'red' && penaltyState.phase === 'aim') {
+            penaltyState.gkDiveDir = 0; penaltyState.gkLocked = true; renderPenaltyUI();
+            return;
+          }
+          handleThroughPress();
+        };
+        el.addEventListener('pointerup', end);
+        el.addEventListener('pointercancel', end);
+      })();
+
+      bindTouchBtn(
+        't-shoot',
+        () => {
+          if (state.mode === 'penalty') {
+            if (penaltyState.team === 'blue' && penaltyState.phase === 'aim') penaltyState.charging = true;
+            else if (penaltyState.team === 'red' && penaltyState.phase === 'aim') { penaltyState.gkDiveDir = -1; penaltyState.gkLocked = true; renderPenaltyUI(); }
+            return;
+          }
+          if (state.mode === 'setpiece' && setPiece.team === 'blue') {
+            executeSetPiece();
+            return;
+          }
+          beginCharge('power');
+        },
+        () => {
+          if (state.mode === 'penalty' && penaltyState.team === 'blue' && penaltyState.charging) {
+            triggerPenaltyShot(false);
+            return;
+          }
+          releaseCharge('power');
+        }
+      );
 
       document.getElementById('btn-gamepad').addEventListener('click', () => {
         if (gamepadState.connected) {
@@ -8302,13 +9952,19 @@
             executeDangerousElbow(controlledPlayer);
           }
 
-          // A (0): Charged Ground Pass / Aerial Header Pass / Standing Tackle
+          // A (0): Charged Ground Pass / Aerial Header Pass / Continuous Press & Standing Tackle
           if (justPressed(0)) {
             ensureAudio();
             beginCharge('ground');
           }
           if (justReleased(0)) {
             releaseCharge('ground');
+          }
+
+          // RB (5) tap while dribbling: Marseille Roulette 360° skill move!
+          if (justPressed(5) && !lbHeld && !btnPressed(1) && controlledPlayer && ball.owner === controlledPlayer) {
+            ensureAudio();
+            startRoulette(controlledPlayer);
           }
 
           // Y (3): Through Ball (or LB+Y Lobbed Through) / Switch Player
@@ -8397,6 +10053,7 @@
         if (crowdMesh) {
           crowdMesh.position.y = state.mode === 'goal' ? Math.abs(Math.sin(timeNow * 0.018)) * 0.38 : 0;
         }
+        updateGoalNets(dt);
 
         if (state.mode === 'playing') {
           if (state.isTutorial) {
@@ -8419,14 +10076,20 @@
             if (state.elapsedSec >= state.matchDurationSec) {
               state.elapsedSec = state.matchDurationSec;
               endMatch();
+            } else if (netState.role === 'guest' && netState.connected) {
+              sendGuestInputFrame(timeNow);
+              updateGuestInterpolation(dt);
+              updateHUD(timeNow);
             } else {
               updateRedTactics(dt);
               updateBlueTactics(dt, timeNow);
               autoSwitchPlayer();
+              autoSwitchRedOnline();
               for (const p of players) {
                 if (p.sentOff) continue;
                 if (p.isGK) updateGoalkeeper(p, dt);
                 else if (p === controlledPlayer && !state.watchAI) updateHumanPlayer(p, dt);
+                else if (netState.role === 'host' && netState.connected && p === redControlledPlayer) updateRemoteRedPlayer(p, dt);
                 else updateAIOutfield(p, dt);
               }
               resolvePlayerCollisions();
@@ -8434,6 +10097,7 @@
               animatePlayers(dt);
               updateReferee(dt);
               updateHUD(timeNow);
+              broadcastHostSnapshot(timeNow);
             }
           }
         } else if (state.mode === 'foul') {
@@ -8498,6 +10162,13 @@
           }
         }
 
+        if (netState.role === 'host' && netState.connected && state.mode !== 'menu' && state.mode !== 'playing') {
+          broadcastHostSnapshot(timeNow);
+        } else if (netState.role === 'guest' && netState.connected && state.mode !== 'menu' && state.mode !== 'playing') {
+          sendGuestInputFrame(timeNow);
+          updateGuestInterpolation(dt);
+          updateHUD(timeNow);
+        }
         updateCamera(dt);
         renderer.render(scene, camera);
       }
